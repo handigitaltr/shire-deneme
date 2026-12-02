@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1710">
+<title>Shire — Waffle & Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Griffy&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SHIRE — DİJİTAL MENÜ
+   Tasarım sistemi: tüm renk, tipografi ve boşluk değerleri
+   aşağıdaki token'lardan gelir. Yeni kategori/sayfa eklendiğinde
+   aynı görünüm otomatik olarak devam eder.
+   ============================================================ */
+:root{
+  /* Renk */
+  --ink:#0B1710;          /* en koyu zemin */
+  --forest:#102418;       /* orman yeşili gövde */
+  --panel:#15301E;        /* bölüm zemini */
+  --brand:#2A5134;        /* LOGO YEŞİLİ - logoyla birebir aynı */
+  --bark:#1A1309;         /* koyu kahve / kart içi */
+  --gold:#C9A24B;
+  --gold-lt:#EBD9A6;
+  --gold-dk:#7E6224;
+  --parch:#E9DFC6;        /* parşömen metin */
+  --muted:rgba(233,223,198,.60);
+  --line:rgba(201,162,75,.28);
+
+  /* Tipografi */
+  --display:'Griffy','IM Fell English',Georgia,'Times New Roman',serif;   /* büyük başlıklar */
+  --carve:'Griffy','IM Fell English SC','IM Fell English',Georgia,serif;  /* ürün adı, etiket, fiyat */
+  --script:'Griffy','IM Fell English',Georgia,serif;                     /* italik anlatım notları */
+  --body:'Griffy','IM Fell English',Georgia,serif;                       /* açıklama / gövde metni */
+
+  /* Ölçü */
+  --pad:20px;
+  --radius:14px;
+  --maxw:600px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink);
+  color:var(--parch);
+  font-family:var(--body);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.55;
+  overflow-x:clip;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold-dk);color:#fff}
+
+/* Zemin dokusu: parşömen grenİ + eski harita ışığı ------------ */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.085;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+.shell{
+  position:relative;z-index:5;
+  max-width:var(--maxw);margin:0 auto;
+  background:linear-gradient(180deg, rgba(10,22,14,0) 0%, rgba(8,18,11,.24) 22%, rgba(7,16,10,.32) 55%, rgba(7,16,10,.30) 100%);
+  box-shadow:0 0 90px rgba(0,0,0,.75);
+  min-height:100vh;
+  overflow:clip;
+}
+
+/* Kafes motifi (imza): waffle ızgarası + elf işçiliği --------- */
+.lattice{
+  --c:rgba(201,162,75,.14);
+  background-image:
+    repeating-linear-gradient(45deg, var(--c) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, var(--c) 0 1px, transparent 1px 14px);
+}
+
+
+/* ---- Canlı arka plan: sis, eski harita, süzülen kor ------- */
+.backdrop{
+  position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:var(--maxw);z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(125% 48% at 50% -6%, rgba(42,81,52,.92) 0%, rgba(22,47,30,.45) 42%, rgba(16,36,24,0) 70%),
+    radial-gradient(85% 30% at 50% 26%, rgba(201,162,75,.09), transparent 70%),
+    radial-gradient(120% 26% at 50% 100%, rgba(150,192,158,.16) 0%, rgba(60,110,75,.08) 45%, transparent 75%),
+    linear-gradient(180deg,#12291B 0%, #0F2418 32%, #0D2015 62%, #0B1C12 100%);
+}
+.mapart{position:absolute;left:-6%;right:-6%;top:0;width:112%;height:82%;opacity:.24;
+  mix-blend-mode:screen;pointer-events:none}
+.mapart-fade{position:absolute;left:0;right:0;top:0;height:82%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(12,32,20,.12) 0%,rgba(12,32,20,0) 26%,rgba(10,26,16,.30) 80%,rgba(10,24,15,.72) 100%)}
+.backdrop .map{
+  position:absolute;inset:-40px;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='1'%3E%3Cellipse cx='150' cy='150' rx='26' ry='19'/%3E%3Cellipse cx='150' cy='150' rx='55' ry='40'/%3E%3Cellipse cx='150' cy='150' rx='88' ry='64'/%3E%3Cellipse cx='150' cy='150' rx='124' ry='91'/%3E%3Cellipse cx='12' cy='40' rx='34' ry='24'/%3E%3Cellipse cx='12' cy='40' rx='66' ry='47'/%3E%3Cellipse cx='288' cy='262' rx='30' ry='21'/%3E%3Cellipse cx='288' cy='262' rx='62' ry='44'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:300px 300px;
+}
+.backdrop .mist{
+  position:absolute;left:-25%;right:-25%;height:460px;
+  background:radial-gradient(48% 46% at 50% 50%, rgba(196,222,196,.085), transparent 72%);
+  animation:drift 38s ease-in-out infinite alternate;
+}
+.mist.m1{top:2%}
+.mist.m2{top:26%;animation-duration:52s;animation-direction:alternate-reverse;opacity:.85}
+.mist.m3{top:52%;animation-duration:44s}
+.mist.m4{top:78%;animation-duration:60s;animation-direction:alternate-reverse;opacity:.7}
+.mist.m5{top:14%;animation-duration:66s;opacity:.6}
+.mist.m6{top:62%;animation-duration:50s;animation-direction:alternate-reverse;opacity:.85}
+.fogbank{
+  position:absolute;left:-30%;right:-30%;bottom:9%;height:120px;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(42% 60% at 22% 55%, rgba(206,228,208,.20), transparent 72%),
+    radial-gradient(38% 55% at 62% 45%, rgba(196,220,199,.17), transparent 74%),
+    radial-gradient(30% 50% at 88% 60%, rgba(206,228,208,.14), transparent 76%);
+  filter:blur(9px);animation:drift 58s ease-in-out infinite alternate;
+}
+.fogbank.fb2{bottom:1%;height:90px;opacity:.8;animation-duration:74s;animation-direction:alternate-reverse;
+  background:radial-gradient(45% 60% at 40% 50%, rgba(214,232,214,.18), transparent 74%),
+             radial-gradient(35% 55% at 78% 55%, rgba(200,224,203,.15), transparent 76%);}
+@keyframes drift{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+
+/* ---- Sayfa geneli fotoğraf zemini: her kategori kendi görseliyle ---
+   Hero'nun altında (ana sayfa) ve tüm kategori sayfalarında görünür.
+   Hero'nun kendisi bu katmanın ÜSTÜNDE, kendi dağ silüetiyle durur;
+   aşağı kayınca --photo-opacity 0'dan 1'e yumuşakça geçer.          */
+.photobg{
+  position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:var(--maxw);z-index:1;overflow:hidden;pointer-events:none;
+  opacity:var(--photo-opacity,0);transition:opacity .3s ease-out;
+  will-change:opacity;   /* opaklık değişimi GPU'da kalsın, yeniden çizim olmasın */
+}
+.photobg-img{
+  position:absolute;inset:-4%;background-size:cover;background-position:center 52%;background-color:#17301F;
+  animation:kenburns 42s ease-in-out infinite;will-change:transform;
+}
+.photobg-wash{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(5,12,8,.46) 0%, rgba(5,12,8,.22) 20%, rgba(5,12,8,.40) 55%, rgba(4,10,6,.82) 100%),
+    radial-gradient(120% 55% at 50% 0%, rgba(4,10,6,.35), transparent 60%);
+}
+.dusk{
+  position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:var(--maxw);z-index:2;pointer-events:none;
+  background:linear-gradient(180deg, rgba(3,10,6,.55), rgba(4,12,7,.95));
+  opacity:var(--dusk,0);transition:opacity .25s linear;
+  will-change:opacity;
+}
+.embers{
+  position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:var(--maxw);z-index:2;pointer-events:none;overflow:hidden;
+}
+.embers i{
+  position:absolute;bottom:-12px;border-radius:50%;
+  background:radial-gradient(circle, rgba(235,217,166,.95), rgba(201,162,75,0) 70%);
+  animation:ember linear infinite;
+}
+/* Parmak kaydırırken sis, kor, halka ve fotoğraf zemininin yavaş yakınlaşması
+   duraklar; çizim iş parçacığı yalnızca kaydırmaya bakar. Kaydırma bitince
+   kaldıkları yerden devam ederler. */
+.scrolling .mist,.scrolling .fogbank,.scrolling .embers i,
+.scrolling .ring,.scrolling .portal-img,.scrolling .photobg-img{animation-play-state:paused}
+
+@media (max-width:520px){
+  .mist.m5,.mist.m6{display:none}
+  /* 22px ve 90px bulanıklıktaki gölgeler, uzun sayfada her yeni parça
+     çizilirken pahalıya patlıyor */
+  .item{box-shadow:0 1px 0 rgba(235,217,166,.06) inset}
+  .shell{box-shadow:none}
+}
+
+@keyframes ember{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  12%{opacity:.85}
+  85%{opacity:.35}
+  100%{transform:translate3d(26px,-108vh,0);opacity:0}
+}
+
+/* ---------- Üst ince başlık (scroll'da beliren) -------------- */
+.topbar{
+  position:fixed;top:0;left:50%;transform:translateX(-50%) translateY(-100%);
+  width:100%;max-width:var(--maxw);z-index:20;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:10px 16px calc(10px + env(safe-area-inset-top,0px));
+  background:linear-gradient(180deg,rgba(11,23,16,.99),rgba(11,23,16,.96));
+  border-bottom:1px solid var(--line);
+  transition:transform .35s cubic-bezier(.22,.8,.3,1);
+}
+.topbar.show{transform:translateX(-50%) translateY(0)}
+.topbar img{height:24px;width:auto}
+
+/* ---------------------- HERO -------------------------------- */
+.hero{
+  position:relative;overflow:hidden;z-index:1;
+  padding:30px var(--pad) 52px;
+  text-align:center;
+  background:radial-gradient(75% 55% at 50% 30%, rgba(42,81,52,.95) 0%, rgba(19,42,26,.4) 46%, transparent 64%);
+  /* alttaki fotoğraf zeminine (photobg) yumuşak geçiş için kenarı eritiyoruz */
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 90px),transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 90px),transparent 100%);
+}
+.ring{
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%);
+  width:min(86vw,430px);aspect-ratio:1;pointer-events:none;opacity:.5;
+  animation:spin 90s linear infinite;
+}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+.hero-logo{
+  position:relative;
+  width:min(74%,320px);margin:0 auto;
+  filter:drop-shadow(0 6px 24px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(201,162,75,.16));
+  animation:rise 1.1s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.hero-rule{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:16px auto 0;max-width:280px;
+  animation:fade 1s .35s both;
+}
+.hero-rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dk),transparent)}
+.hero-rule svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.9}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.kicker{
+  font-family:var(--carve);font-weight:500;font-size:11.5px;
+  letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;
+  color:var(--gold-lt);margin:11px 0 0;animation:fade 1s .5s both;
+}
+.hero p.lede{
+  font-family:var(--script);font-style:italic;font-size:17.5px;line-height:1.6;
+  color:var(--muted);max-width:320px;margin:9px auto 0;animation:fade 1s .65s both;
+}
+.hours{
+  margin-top:13px;font-family:var(--carve);font-size:10px;letter-spacing:.28em;
+  color:rgba(233,223,198,.45);animation:fade 1s .8s both;
+}
+
+/* ============================================================
+   PORTAL / HUB / KATEGORİ BANNER — görsel arka planlı geçişler
+   ============================================================ */
+@keyframes kenburns{
+  0%  { transform:scale(1)     translate(0,0); }
+  50% { transform:scale(1.085) translate(-1.3%,-1%); }
+  100%{ transform:scale(1)     translate(0,0); }
+}
+.tex-empty::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,162,75,.14) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, rgba(201,162,75,.14) 0 1px, transparent 1px 16px);
+}
+
+/* ---- Ana sayfa: kapı seçim bölümü (hub) ----------------------
+   Artık kendi küçük görsel şeridi yok; arka planı sayfa geneli
+   .photobg katmanı sağlıyor (hero'dan hub'a yumuşak geçişle).   */
+.hub{position:relative;z-index:1}
+.hub-intro{
+  position:relative;text-align:center;padding:38px var(--pad) 4px;
+}
+.hub-intro::before{
+  content:"";position:absolute;left:0;right:0;top:-6px;height:150px;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg, rgba(4,10,6,.30), transparent);
+}
+.hub-kicker{
+  font-family:var(--carve);font-size:11px;letter-spacing:.4em;text-indent:.4em;
+  text-transform:uppercase;color:var(--gold-lt);margin:0 0 7px;text-shadow:0 2px 10px rgba(0,0,0,.65);
+}
+.hub-title{
+  font-family:var(--display);font-weight:400;font-size:clamp(27px,8.4vw,36px);
+  color:var(--parch);margin:0;text-shadow:0 3px 18px rgba(0,0,0,.75);
+}
+.hub-sub{
+  text-align:center;font-family:var(--script);font-style:italic;font-size:14.5px;
+  color:var(--muted);margin:15px auto 20px;max-width:300px;padding:0 var(--pad);
+  text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.portal-list{display:flex;flex-direction:column;gap:14px;padding:2px var(--pad) 6px}
+.portal{
+  position:relative;display:block;width:100%;height:184px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(201,162,75,.30);box-shadow:0 12px 28px -16px #000;
+  text-decoration:none;text-align:left;-webkit-tap-highlight-color:transparent;
+}
+.portal:active{transform:scale(.982)}
+.portal-img{
+  position:absolute;inset:-4%;background-size:cover;background-position:center 58%;background-color:#17301F;
+  animation:kenburns 30s ease-in-out infinite;will-change:transform;
+}
+.portal:nth-of-type(2) .portal-img{animation-duration:37s;animation-delay:-5s}
+.portal:nth-of-type(3) .portal-img{animation-duration:25s;animation-delay:-11s}
+.portal-fade{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,14,9,.02) 25%,rgba(6,13,8,.90) 100%),
+             linear-gradient(90deg,rgba(5,11,7,.30),transparent 35%);
+}
+.portal-text{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 16px}
+.portal-text h3{
+  font-family:var(--display);font-weight:400;font-size:23px;color:var(--gold-lt);
+  margin:0;text-shadow:0 2px 12px rgba(0,0,0,.7);
+}
+.portal-text p{
+  font-family:var(--script);font-style:italic;font-size:12.5px;color:rgba(233,223,198,.82);
+  margin:4px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.6);
+}
+.portal-cta{
+  display:inline-flex;align-items:center;gap:5px;margin-top:9px;
+  font-family:var(--carve);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+}
+.portal-cta i{font-style:normal;display:inline-block;transition:transform .25s}
+.portal:active .portal-cta i{transform:translateX(3px)}
+
+/* ---- Kategori sayfası: üst başlık + geri butonu ---------------
+   Arka planı sayfa geneli .photobg katmanı sağlıyor — bu kategoriye
+   özel görsel, sayfanın tamamı boyunca (ürünlerin de altında) sürer.*/
+#catView{position:relative;z-index:1}
+.catbanner{
+  position:relative;text-align:center;
+  padding:calc(52px + env(safe-area-inset-top,0px)) var(--pad) 30px;
+}
+.catbanner::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:190px;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg, rgba(4,10,6,.42), transparent);
+}
+.catback{
+  position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:var(--pad);z-index:2;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 15px 8px 11px;border-radius:999px;
+  background:rgba(9,20,13,.55);border:1px solid rgba(201,162,75,.38);backdrop-filter:blur(6px);
+  color:var(--gold-lt);font-family:var(--carve);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+}
+.catback svg{width:14px;height:14px;flex:0 0 auto}
+.catbanner-text{padding-top:30px}
+.catbanner-text h1{
+  font-family:var(--display);font-weight:400;font-size:clamp(30px,9.4vw,42px);
+  color:var(--gold-lt);margin:0;text-shadow:0 4px 22px rgba(0,0,0,.8);
+}
+.catbanner-text p{
+  font-family:var(--script);font-style:italic;font-size:15px;color:rgba(233,223,198,.88);
+  margin:8px auto 0;max-width:320px;text-shadow:0 2px 10px rgba(0,0,0,.65);
+}
+.cat-products{position:relative;z-index:1;padding:20px var(--pad) 8px}
+
+/* ---- Topbar geri düğmesi (kategori sayfasında) ---------------- */
+.topbar-back{
+  display:flex;align-items:center;justify-content:center;
+  width:26px;height:26px;color:var(--gold-lt);flex:0 0 auto;
+}
+.topbar-back svg{width:16px;height:16px}
+.topbar-catname{
+  font-family:var(--carve);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(233,223,198,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ------------------- Kategori bölümü ------------------------ */
+
+.cat{position:relative;z-index:1;padding:22px var(--pad) 8px;scroll-margin-top:118px}
+.cat-head{text-align:center;margin-bottom:22px}
+.cat-glyph{margin:0 auto 12px;width:44px;height:44px;opacity:.85}
+.wisp{position:relative;height:56px;margin:0 auto 6px;max-width:340px;pointer-events:none}
+.wisp i{
+  position:absolute;left:0;right:0;height:14px;border-radius:50%;
+  background:radial-gradient(60% 100% at 50% 50%, rgba(198,222,200,.20), rgba(198,222,200,.05) 55%, transparent 78%);
+  filter:blur(5px);animation:wispmove 30s ease-in-out infinite alternate;
+}
+.wisp i:first-child{top:12px;transform:scaleX(1)}
+.wisp i:last-child{top:30px;opacity:.7;animation-duration:44s;animation-direction:alternate-reverse}
+@keyframes wispmove{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.cat-title{
+  font-family:var(--display);font-weight:700;font-size:clamp(20px,6vw,27px);letter-spacing:.03em;
+  margin:0;color:var(--gold-lt);text-transform:uppercase;
+  text-shadow:0 2px 18px rgba(201,162,75,.28), 0 1px 0 rgba(0,0,0,.5);
+}
+.cat-note{
+  font-family:var(--script);font-style:italic;font-size:15px;color:var(--muted);
+  margin:5px auto 0;max-width:300px;
+}
+.cat-rule{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:210px}
+.cat-rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,75,.45),transparent)}
+.cat-rule b{width:5px;height:5px;transform:rotate(45deg);background:var(--gold);opacity:.8}
+
+/* ------------------------ Ürün kartı ------------------------ */
+.items{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{
+  display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;
+  padding:10px 10px 13px;border-radius:var(--radius);
+  border:1px solid rgba(201,162,75,.20);
+  background:
+    linear-gradient(180deg,rgba(201,162,75,.05),rgba(0,0,0,0) 40%),
+    linear-gradient(150deg,rgba(25,18,9,.94),rgba(11,23,15,.93));
+  box-shadow:0 1px 0 rgba(235,217,166,.06) inset, 0 8px 22px -18px #000;
+  transition:transform .2s ease,border-color .25s ease;
+}
+.item:active{transform:scale(.985);border-color:rgba(201,162,75,.45)}
+.thumb{
+  width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;position:relative;
+  border:1px solid rgba(201,162,75,.30);
+  background:linear-gradient(150deg,#2b2011,#15281a);
+}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,162,75,.16) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, rgba(201,162,75,.16) 0 1px, transparent 1px 12px);
+}
+.thumb.empty span{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:1;
+  font-family:var(--carve);font-size:8px;letter-spacing:.2em;color:rgba(235,217,166,.45);
+}
+.item-name{
+  font-family:var(--carve);font-weight:400;font-size:14.5px;line-height:1.32;
+  color:var(--parch);letter-spacing:.03em;margin:11px 0 0;word-break:break-word;
+}
+.item-desc{
+  margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.item-foot{
+  margin-top:auto;padding-top:11px;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.price{font-family:var(--carve);font-weight:400;font-size:16px;letter-spacing:.02em;color:var(--gold-lt)}
+.kcal{
+  font-family:var(--carve);font-size:10.5px;letter-spacing:.1em;
+  border:1px solid rgba(201,162,75,.35);border-radius:999px;padding:3px 9px;
+  color:rgba(233,223,198,.7);white-space:nowrap;
+}
+.badge{
+  display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(201,162,75,.45);
+  font-family:var(--carve);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt);
+}
+.empty-note{
+  grid-column:1/-1;text-align:center;font-family:var(--script);font-style:italic;
+  color:var(--muted);padding:18px 0;
+}
+
+/* --------------------- Ürün detay sayfası ------------------- */
+.sheet{
+  position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,10,7,.72);backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .28s ease;
+}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet-card{
+  width:100%;max-width:var(--maxw);max-height:88vh;overflow-y:auto;
+  border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0;
+  background:linear-gradient(180deg,#16301E,#0C1B12 70%);
+  transform:translateY(28px);transition:transform .3s cubic-bezier(.2,.8,.25,1);
+  padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));
+}
+.sheet.open .sheet-card{transform:none}
+.sheet-photo{position:relative;aspect-ratio:16/10;background:linear-gradient(150deg,#2b2011,#15281a);border-radius:21px 21px 0 0;overflow:hidden}
+.sheet-photo img{width:100%;height:100%;object-fit:cover}
+.sheet-photo.empty::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,162,75,.13) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, rgba(201,162,75,.13) 0 1px, transparent 1px 16px);
+}
+.sheet-photo span{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:1;
+  font-family:var(--carve);font-size:10px;letter-spacing:.3em;color:rgba(235,217,166,.45);
+}
+.sheet-photo .veil{position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,rgba(12,27,18,.95));z-index:2}
+.sheet-body{padding:20px var(--pad) 4px;text-align:center}
+.sheet-cat{font-family:var(--carve);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:.85}
+.sheet-name{font-family:var(--display);font-weight:400;font-size:clamp(19px,5.6vw,25px);letter-spacing:.03em;text-transform:uppercase;margin:10px 0 0;color:var(--gold-lt);text-shadow:0 2px 18px rgba(201,162,75,.25)}
+.sheet-desc{font-size:15px;color:var(--muted);margin:12px auto 0;max-width:400px}
+.sheet-kcal{font-family:var(--carve);font-size:10.5px;letter-spacing:.2em;color:rgba(233,223,198,.55);margin:14px 0 0}
+.sheet-price{font-family:var(--carve);font-weight:400;font-size:25px;letter-spacing:.03em;color:var(--parch);margin-top:18px}
+.sheet-close{
+  display:block;margin:22px auto 0;padding:12px 34px;border-radius:999px;
+  border:1px solid var(--line);color:var(--gold-lt);
+  font-family:var(--carve);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+}
+.sheet-close:hover{background:rgba(201,162,75,.1)}
+
+/* ------------------------- Alt bilgi ------------------------ */
+.foot{
+  position:relative;z-index:1;margin-top:40px;padding:34px var(--pad) calc(40px + env(safe-area-inset-bottom,0px));
+  text-align:center;border-top:1px solid rgba(201,162,75,.16);
+  background:linear-gradient(180deg,rgba(42,81,52,.22),transparent);
+}
+.foot-logo{width:150px;margin:0 auto 18px;opacity:.9}
+.links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.links a{
+  padding:10px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;
+  font-family:var(--carve);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);
+  transition:.25s;
+}
+.links a:hover{background:rgba(201,162,75,.12)}
+.foot small{display:block;font-size:11px;color:rgba(233,223,198,.35);letter-spacing:.08em;line-height:2}
+
+
+/* ====================== YÖNETİCİ PANELİ ====================== */
+.admin-link{
+  display:block;margin:14px auto 0;padding:7px 16px;border-radius:999px;
+  border:1px solid rgba(201,162,75,.22);color:rgba(233,223,198,.45);
+  font-family:var(--carve);font-size:9px;letter-spacing:.24em;text-transform:uppercase;
+}
+.admin-link:hover{color:var(--gold-lt);border-color:var(--line)}
+.panel{
+  position:fixed;inset:0;z-index:60;display:none;overflow-y:auto;
+  background:linear-gradient(180deg,#0E2317,#08120B 60%);
+  padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));
+}
+.panel.open{display:block}
+.panel-wrap{max-width:var(--maxw);margin:0 auto}
+.panel h2{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--gold-lt);margin:0 0 4px;text-align:center}
+.panel .sub{text-align:center;font-family:var(--script);font-style:italic;color:var(--muted);margin:0 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{
+  flex:1;padding:10px 4px;border:1px solid var(--line);border-radius:10px;
+  font-family:var(--carve);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(233,223,198,.7);background:rgba(26,19,9,.5)
+}
+.tabs button[aria-selected="true"]{background:linear-gradient(160deg,var(--gold-lt),var(--gold));color:#12240F;border-color:var(--gold-lt)}
+.field{margin-bottom:12px}
+.field label{display:block;font-family:var(--carve);font-size:9px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.field input,.field textarea,.field select{
+  width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(8,18,11,.85);color:var(--parch);font-family:var(--body);font-size:15px;
+}
+.field textarea{min-height:74px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{
+  padding:12px 18px;border-radius:10px;border:1px solid var(--line);
+  font-family:var(--carve);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lt);
+  background:rgba(26,19,9,.6);
+}
+.btn.primary{background:linear-gradient(160deg,var(--gold-lt),var(--gold));color:#12240F;border-color:var(--gold-lt);font-weight:400}
+.btn.danger{border-color:rgba(190,90,70,.5);color:#E9A99B}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.card{
+  border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;
+  background:linear-gradient(150deg,rgba(24,17,8,.7),rgba(10,22,14,.7));
+}
+.card.off{opacity:.5}
+.card-top{display:flex;align-items:center;gap:10px}
+.card-top img,.card-ph{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:0 0 46px;
+  border:1px solid rgba(201,162,75,.3);background:linear-gradient(150deg,#2b2011,#15281a)}
+.card-top b{font-family:var(--carve);font-size:13px;letter-spacing:.03em;display:block}
+.card-top span{font-size:12px;color:var(--muted)}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mini button{
+  padding:7px 10px;border-radius:8px;border:1px solid rgba(201,162,75,.25);
+  font-family:var(--carve);font-size:9px;letter-spacing:.1em;color:rgba(233,223,198,.8);
+  background:rgba(8,18,11,.6)
+}
+.mini button.on{color:var(--gold-lt);border-color:var(--gold)}
+.mini button.del{color:#E9A99B;border-color:rgba(190,90,70,.35)}
+.hint{font-size:12px;color:var(--muted);margin:2px 0 14px;line-height:1.5}
+.preview{width:78px;height:78px;border-radius:10px;object-fit:cover;border:1px solid var(--line);margin-top:8px}
+.panel-foot{display:flex;gap:8px;margin-top:22px;border-top:1px solid rgba(201,162,75,.15);padding-top:16px}
+.panel-foot .btn{flex:1}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:80;
+  padding:11px 20px;border-radius:999px;border:1px solid var(--gold);
+  background:rgba(10,24,15,.95);color:var(--gold-lt);
+  font-family:var(--carve);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;pointer-events:none;transition:.3s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ============================================================
+   SHIRE VİTRİN — reels tarzı video kapısı
+   Tam ekran, dikey kaydırmalı akış. Performans için:
+   • tek bir <video> öğesi o an izlenen karta taşınır
+   • vitrin açıkken arka plandaki sis / kor / fotoğraf katmanları
+     tamamen kapanır (video çözümüyle yarışmasınlar)
+   • video üstündeki düğmelerde backdrop-filter yok (her karede
+     yeniden bulanıklaştırma pahalı)
+   ============================================================ */
+html.vit-on body{overflow:hidden}
+html.vit-on .shell,html.vit-on .backdrop,html.vit-on .photobg,html.vit-on .dusk,
+html.vit-on .grain,html.vit-on .topbar{display:none}
+
+.vit{position:fixed;inset:0;z-index:30;background:#040906;display:flex;justify-content:center}
+.vit[hidden]{display:none}
+.vit-feed{
+  position:relative;width:100%;max-width:var(--maxw);height:100%;
+  overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;
+}
+.vit-feed::-webkit-scrollbar{display:none}
+.reel{
+  position:relative;height:100%;overflow:hidden;background:#0B1710;
+  scroll-snap-align:start;scroll-snap-stop:always;
+}
+.reel-poster{position:absolute;inset:0;background-size:cover;background-position:center}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
+.reel.ready video{opacity:1}
+/* Yatay videolar kırpılmaz; arkada kapak karesi bulanık durur */
+.reel.wide video{object-fit:contain}
+.reel.wide .reel-poster{filter:blur(22px) brightness(.5);transform:scale(1.2)}
+.reel-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,8,5,.55) 0%,rgba(3,8,5,0) 17%,rgba(3,8,5,0) 52%,rgba(3,8,5,.86) 100%);
+}
+
+.vit-top{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:4;
+  width:100%;max-width:var(--maxw);display:flex;align-items:center;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;pointer-events:none;
+}
+.vit-top > button{pointer-events:auto}
+.vit-btn{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:8px 14px 8px 10px;border-radius:999px;
+  background:rgba(6,14,9,.6);border:1px solid rgba(201,162,75,.38);color:var(--gold-lt);
+  font-family:var(--carve);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+}
+.vit-btn svg{width:14px;height:14px}
+.vit-title{
+  flex:1;min-width:0;text-align:center;font-family:var(--display);font-size:18px;color:var(--gold-lt);
+  text-shadow:0 2px 12px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vit-snd{
+  width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:rgba(6,14,9,.6);border:1px solid rgba(201,162,75,.38);color:var(--gold-lt);
+}
+.vit-snd svg{width:18px;height:18px}
+.vit-snd .s-on,.vit-snd.on .s-off{display:none}
+.vit-snd.on .s-on{display:inline}
+
+.reel-foot{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:12px;
+  padding:0 16px calc(26px + env(safe-area-inset-bottom,0px));pointer-events:none;
+}
+.reel-foot > *{pointer-events:auto}
+.reel-cap{max-width:86%}
+.reel-cap b{
+  display:block;font-family:var(--display);font-weight:400;font-size:clamp(19px,5.6vw,24px);line-height:1.2;
+  color:var(--parch);text-shadow:0 2px 14px rgba(0,0,0,.85);
+}
+.reel-cap span{
+  display:block;margin-top:5px;font-family:var(--carve);font-size:11px;letter-spacing:.12em;
+  color:var(--gold-lt);text-shadow:0 1px 8px rgba(0,0,0,.85);
+}
+/* "Lezzeti Deneyimle" — ürüne götüren etkileşimli bağlantı */
+.reel-cta{
+  position:relative;z-index:3;align-self:flex-end;
+  display:inline-flex;align-items:center;gap:8px;padding:11px 17px 11px 14px;border-radius:999px;
+  background:linear-gradient(160deg,#F2E3B6,var(--gold));color:#12240F;border:1px solid rgba(255,244,214,.7);
+  font-family:var(--carve);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 10px 26px -10px rgba(0,0,0,.85);transition:transform .15s ease;
+}
+.reel-cta svg{width:14px;height:14px;flex:0 0 auto}
+.reel-cta i{font-style:normal}
+.reel-cta::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  border:1.5px solid rgba(235,217,166,.85);animation:ctaRing 2.4s ease-out infinite;
+}
+@keyframes ctaRing{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(1.14,1.45);opacity:0}}
+.reel-cta:active{transform:scale(.96)}
+.reel-cta.c-bl{align-self:flex-start}
+.reel-cta.c-tr,.reel-cta.c-tl{position:absolute;top:calc(66px + env(safe-area-inset-top,0px))}
+.reel-cta.c-tr{right:16px}
+.reel-cta.c-tl{left:16px}
+
+.reel-load{
+  position:absolute;left:50%;top:50%;z-index:2;width:54px;height:54px;transform:translate(-50%,-50%);
+  display:none;place-items:center;pointer-events:none;
+}
+.reel.loading .reel-load{display:grid}
+.reel-load span{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(235,217,166,.18);border-top-color:var(--gold-lt);animation:vspin .9s linear infinite;
+}
+.reel-load b{font-family:var(--carve);font-weight:400;font-size:10px;letter-spacing:.06em;color:var(--gold-lt)}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.reel-play{
+  position:absolute;left:50%;top:50%;z-index:2;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;
+  display:grid;place-items:center;color:var(--gold-lt);background:rgba(5,12,8,.5);border:1px solid rgba(235,217,166,.4);
+  opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s;pointer-events:none;
+}
+.reel-play svg{width:26px;height:26px;margin-left:3px}
+.reel.paused .reel-play{opacity:1;transform:none}
+.reel-fail{
+  position:absolute;left:50%;top:50%;z-index:2;width:min(80%,280px);margin:0;transform:translate(-50%,-50%);
+  display:none;text-align:center;font-family:var(--script);font-style:italic;font-size:14px;color:var(--parch);
+  padding:12px 16px;border-radius:12px;background:rgba(5,12,8,.7);border:1px solid var(--line);
+}
+.reel.failed .reel-fail{display:block}
+.reel-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;height:2px;background:rgba(235,217,166,.14);pointer-events:none}
+.reel-bar i{display:block;height:100%;background:var(--gold-lt);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+
+.vit-hint{
+  position:absolute;left:50%;bottom:calc(160px + env(safe-area-inset-bottom,0px));z-index:4;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;
+  font-family:var(--carve);font-size:10px;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--gold-lt);
+  text-shadow:0 2px 10px rgba(0,0,0,.85);animation:hintOut 3.6s ease forwards;
+}
+.vit-hint[hidden]{display:none}
+.vit-hint svg{width:22px;height:22px;animation:hintUp 1.2s ease-in-out infinite}
+@keyframes hintUp{0%,100%{transform:translateY(4px);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+@keyframes hintOut{0%,80%{opacity:1}100%{opacity:0}}
+.vit-empty{
+  height:100%;display:grid;place-items:center;text-align:center;padding:0 30px;
+  font-family:var(--script);font-style:italic;font-size:16px;color:var(--muted);
+}
+
+/* Ana sayfadaki vitrin kapısı */
+.vit-door{border-color:rgba(235,217,166,.5)}
+.vit-door .portal-img{background-position:center 35%}
+.vit-play{
+  position:absolute;top:14px;right:14px;z-index:1;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;color:var(--gold-lt);background:rgba(6,14,9,.6);border:1px solid rgba(235,217,166,.5);
+}
+.vit-play svg{width:16px;height:16px;margin-left:2px}
+
+/* Vitrinden gelinen ürün kartı kısa süre parlar */
+.item.spot{border-color:var(--gold-lt);animation:spotGlow 1.2s ease-out 3}
+@keyframes spotGlow{from{box-shadow:0 0 0 0 rgba(235,217,166,.6)}to{box-shadow:0 0 0 16px rgba(235,217,166,0)}}
+
+/* Yönetim: 4 sekme + video formu */
+.tabs button{min-width:0;padding:10px 2px;letter-spacing:.06em}
+@media (max-width:380px){.tabs{flex-wrap:wrap}.tabs button{flex:1 1 40%}}
+.card-ph{background-size:cover;background-position:center}
+.vprev{
+  display:block;width:118px;aspect-ratio:9/16;margin-top:8px;border-radius:10px;object-fit:cover;
+  border:1px solid var(--line);background:#000 center/cover no-repeat;
+}
+.vmeta{font-size:12px;color:var(--muted);margin:6px 0 0}
+.vup{height:6px;border-radius:99px;background:rgba(201,162,75,.15);overflow:hidden;margin:4px 0 12px}
+.vup i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-lt));transition:width .2s}
+.vdet{margin:0 0 12px}
+.vdet summary{cursor:pointer;font-size:12px;color:var(--muted)}
+.vdet[open] summary{margin-bottom:8px}
+.warn{color:#E9A99B}
+
+/* ============================================================
+   GİRİŞ ANİMASYONU — Durin Kapıları esintili, kapı açılınca logo belirir (~5sn)
+   ============================================================ */
+:root{
+  --dg-in:   .55s;   /* çizgilerin yanışı */
+  --dg-delay:.95s;   /* açılışın başlama anı */
+  --dg-open: 2.3s;   /* kanatların açılışı */
+  --dg-hold: .95s;   /* açık kapıda / amblemde bekleme */
+  --dg-out:  .8s;    /* karartma */
+}
+.splash{
+  position:fixed;inset:0;z-index:999;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.splash-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(120% 70% at 50% 38%, #17321f 0%, #0d1f14 55%, #060f0a 100%);
+}
+.splash-mist{
+  position:absolute;left:-25%;right:-25%;height:38%;z-index:1;pointer-events:none;
+  background:radial-gradient(46% 100% at 50% 50%, rgba(214,230,214,.16), transparent 74%);
+  filter:blur(3px);animation:mistDrift 10s ease-in-out infinite alternate;
+}
+.splash-mist.sm1{top:4%}
+.splash-mist.sm2{top:56%;opacity:.8;animation-duration:13s;animation-direction:alternate-reverse}
+@keyframes mistDrift{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+.splash-inner{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+  gap:18px;padding:0 24px;width:100%;
+  animation:splashOut var(--dg-out) ease-in calc(var(--dg-delay) + var(--dg-open) + var(--dg-hold)) both;
+}
+.splash-stage{
+  position:relative;width:min(72vw,290px);aspect-ratio:400/620;
+  perspective:1500px;
+}
+.splash-stage svg{width:100%;height:100%;display:block;overflow:visible}
+.layer{position:absolute;inset:0;width:100%;height:100%}
+.door-frame,.leaf{opacity:0;animation:ignite var(--dg-in) ease-out .1s forwards}
+.dl-line{
+  fill:none;stroke:#EBD9A6;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
+}
+.dl-fine{stroke:#D9BD79;stroke-width:1.15}
+.dl-dots{stroke-width:2.8;stroke-dasharray:.5 9;stroke-linecap:round}
+.dl-dust{fill:#EBD9A6;stroke:none;animation:twinkle 2.4s ease-in-out infinite}
+.leaf{transform-style:preserve-3d;backface-visibility:hidden;z-index:2}
+.leafL{clip-path:inset(0 50% 0 0);transform-origin:24% 56%;
+  animation:ignite var(--dg-in) ease-out .1s forwards,
+            openLeftDoor var(--dg-open) cubic-bezier(.5,.02,.22,1) var(--dg-delay) forwards;}
+.leafR{clip-path:inset(0 0 0 50%);transform-origin:76% 56%;
+  animation:ignite var(--dg-in) ease-out .1s forwards,
+            openRightDoor var(--dg-open) cubic-bezier(.5,.02,.22,1) var(--dg-delay) forwards;}
+.splash-motes{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.splash-motes i{position:absolute;bottom:6%;border-radius:50%;animation-name:moteRise;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+@keyframes moteRise{
+  0%{transform:translate(0,0);opacity:0}
+  18%{opacity:.95}
+  82%{opacity:.4}
+  100%{transform:translate(10px,-210px);opacity:0}
+}
+.light-burst{
+  position:absolute;left:50%;top:54%;width:6%;height:56%;z-index:4;pointer-events:none;
+  transform:translate(-50%,-50%);opacity:0;
+  background:radial-gradient(ellipse at center, rgba(255,244,214,.85) 0%, rgba(201,162,75,.32) 45%, transparent 74%);
+  animation:bloomIn calc(var(--dg-open) + var(--dg-hold)) ease-out var(--dg-delay) forwards;
+}
+/* Kapı açılırken içeriden beliren logo */
+.door-emblem{
+  position:absolute;left:50%;top:53%;width:42%;z-index:5;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.8);opacity:0;
+  animation:emblemIn .9s cubic-bezier(.2,.8,.25,1) calc(var(--dg-delay) + var(--dg-open) - .45s) forwards;
+}
+.door-emblem img{
+  width:100%;height:auto;display:block;
+  filter:drop-shadow(0 0 12px rgba(235,217,166,.6)) drop-shadow(0 0 28px rgba(201,162,75,.4));
+}
+.emblem-halo{
+  position:absolute;left:50%;top:50%;width:190%;height:190%;z-index:-1;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(255,244,214,.5) 0%, rgba(201,162,75,.2) 42%, transparent 72%);
+}
+.door-reflect{
+  position:absolute;left:0;right:0;top:100%;height:34%;overflow:hidden;pointer-events:none;
+  transform:scaleY(-1);opacity:.26;filter:blur(1.6px);
+  animation:reflectOut .5s ease-in var(--dg-delay) both;
+}
+.door-reflect svg{position:absolute;inset:0;width:100%;height:100%}
+.reflect-fade{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(5,11,7,.97) 0%, rgba(6,13,8,.5) 55%, transparent 100%);
+}
+.mellon{
+  font-family:var(--carve);font-size:clamp(19px,6.6vw,26px);letter-spacing:.42em;text-indent:.42em;
+  color:var(--gold-lt);text-transform:uppercase;margin:0;text-align:center;
+  text-shadow:0 0 10px rgba(235,217,166,.75),0 0 22px rgba(201,162,75,.5);
+  opacity:0;animation:mellonIn .5s ease-out .3s forwards;
+}
+@keyframes ignite{
+  0%  {opacity:0;filter:blur(5px) drop-shadow(0 0 0 rgba(201,162,75,0))}
+  60% {opacity:1;filter:blur(0)   drop-shadow(0 0 8px rgba(201,162,75,.9))}
+  100%{opacity:1;filter:blur(0)   drop-shadow(0 0 3px rgba(235,217,166,.9)) drop-shadow(0 0 11px rgba(201,162,75,.6))}
+}
+@keyframes mellonIn{
+  from{opacity:0;letter-spacing:.1em;transform:translateY(8px)}
+  to{opacity:1;letter-spacing:.42em;transform:translateY(0)}
+}
+@keyframes openLeftDoor{
+  0%{transform:rotateY(0)} 10%{transform:rotateY(-2.5deg)}
+  100%{transform:rotateY(-97deg) translateZ(-16px)}
+}
+@keyframes openRightDoor{
+  0%{transform:rotateY(0)} 10%{transform:rotateY(2.5deg)}
+  100%{transform:rotateY(97deg) translateZ(-16px)}
+}
+@keyframes bloomIn{
+  0%{opacity:0;width:5%}
+  40%{opacity:.95;width:48%}
+  70%{opacity:.88;width:58%}
+  100%{opacity:.74;width:64%}
+}
+@keyframes emblemIn{
+  from{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes twinkle{0%,100%{opacity:.22}50%{opacity:1}}
+@keyframes reflectOut{from{opacity:.26}to{opacity:0}}
+@keyframes splashOut{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .splash{display:none}
+}
+
+/* Erişilebilirlik / hareket azaltma */
+:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media (min-width:640px){
+  :root{--pad:28px}
+  .shell{margin:24px auto;border-radius:20px;border:1px solid rgba(201,162,75,.18);min-height:auto}
+  .topbar{border-radius:20px 20px 0 0}
+}
+</style>
+</head>
+<body>
+
+<!-- Sabit manzara: sayfanın tamamının arkasında durur -->
+<div class="backdrop" aria-hidden="true">
+  <div class="map"></div>
+  <svg class="mapart" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none"
+       stroke="#C9A24B" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity=".55" stroke-width="1">
+      <!-- kıyı şeridi -->
+      <path d="M-10 40 C34 62 18 96 40 120 C64 146 40 176 56 206 C72 236 44 264 60 296 C76 328 48 356 62 392 C74 424 46 452 58 492 C66 520 44 540 -10 556"/>
+      <path stroke-dasharray="1.5 4" opacity=".7" d="M2 46 C44 68 28 100 50 124 C74 150 50 180 66 210 C82 240 54 268 70 300 C86 332 58 360 72 396"/>
+      <!-- körfez -->
+      <path d="M330 -6 C346 26 372 34 390 30" opacity=".8"/>
+      <path d="M356 486 C372 508 380 530 390 540" opacity=".7"/>
+    </g>
+
+    <g opacity=".5" stroke-width=".9">
+      <path d="M88 132 L96 123 L104 132 M92 132 L96 127 M101 132 L110 119 L118 132 M106 132 L110 125 M115 132 L123 116 L132 132 M120 132 L123 123 M129 132 L137 123 L145 132 M133 132 L137 127 M142 132 L151 119 L159 132 M147 132 L151 125"/>
+      <path d="M264 86 L272 77 L280 86 M269 86 L272 81 M277 86 L284 75 L292 86 M281 86 L284 80 M289 86 L297 72 L304 86 M293 86 L297 78 M301 86 L309 77 L317 86 M306 86 L309 81"/>
+      <path d="M51 344 L58 336 L65 344 M55 344 L58 340 M62 344 L69 334 L76 344 M66 344 L69 338 M73 344 L80 331 L87 344 M77 344 L80 337 M84 344 L91 336 L98 344 M88 344 L91 340"/>
+      <path d="M282 432 L290 423 L298 432 M286 432 L290 427 M295 432 L303 420 L311 432 M299 432 L303 425 M308 432 L316 417 L324 432 M312 432 L316 424 M321 432 L329 423 L337 432 M325 432 L329 427 M334 432 L342 420 L350 432 M338 432 L342 425"/>
+    </g>
+
+    <g opacity=".45" stroke-width=".85">
+      <path d="M300 202 L296 210 L304 210 Z M300 210 L300 214 M311 207 L306 215 L316 215 Z M311 215 L311 218 M322 203 L318 211 L326 211 Z M322 211 L322 214 M333 208 L328 216 L338 216 Z M333 216 L333 220 M344 204 L340 212 L348 212 Z M344 212 L344 216"/>
+      <path d="M36 245 L32 252 L40 252 Z M36 252 L36 255 M46 250 L42 257 L50 257 Z M46 257 L46 260 M56 246 L52 253 L60 253 Z M56 253 L56 256 M66 251 L62 258 L70 258 Z M66 258 L66 261"/>
+      <path d="M150 474 L146 482 L154 482 Z M150 482 L150 485 M160 479 L156 487 L165 487 Z M160 487 L160 490 M171 475 L167 483 L175 483 Z M171 483 L171 486 M181 480 L177 488 L186 488 Z M181 488 L181 491 M192 476 L188 484 L196 484 Z M192 484 L192 487 M202 481 L198 489 L207 489 Z M202 489 L202 492"/>
+    </g>
+
+    <g opacity=".42" stroke-width=".9">
+      <!-- nehir ve kolu -->
+      <path d="M352 118 C330 156 300 168 288 202 C276 236 244 250 232 288 C220 326 186 340 176 380"/>
+      <path d="M288 202 C264 196 244 176 222 172" opacity=".8"/>
+      <!-- göl -->
+      <path d="M108 402 C124 392 148 396 154 410 C160 424 140 436 122 430 C106 425 98 412 108 402 Z"/>
+    </g>
+
+    <!-- rota: kesikli yol -->
+    <g opacity=".5" stroke-width="1.1" stroke-dasharray="4 6">
+      <path d="M40 176 C104 196 128 244 196 262 C258 279 286 322 344 352"/>
+    </g>
+    <g opacity=".55" fill="#EBD9A6" stroke="none">
+      <circle cx="40" cy="176" r="2"/><circle cx="196" cy="262" r="2"/><circle cx="344" cy="352" r="2"/>
+    </g>
+
+    <!-- yerleşim işaretleri -->
+    <g opacity=".5" stroke-width="1">
+      <path d="M78 300 l0 -9 M73 300 l10 0 M75 291 l3 -4 3 4"/>
+      <circle cx="246" cy="150" r="2.6"/><path d="M246 147 l0 -5"/>
+      <path d="M330 268 l0 -10 M325 268 l10 0 M327 258 l3 -5 3 5"/>
+    </g>
+
+    <!-- pusula gülü -->
+    <g opacity=".55" transform="translate(322 322)">
+      <circle r="21" stroke-width=".9"/><circle r="14" stroke-width=".6" opacity=".7"/>
+      <path stroke-width="1" d="M0 -25 L4 -5 L0 0 L-4 -5 Z M0 25 L4 5 L0 0 L-4 5 Z M-25 0 L-5 4 L0 0 L-5 -4 Z M25 0 L5 4 L0 0 L5 -4 Z"/>
+      <path stroke-width=".6" opacity=".6" d="M-13 -13 L-3 -3 M13 -13 L3 -3 M-13 13 L-3 3 M13 13 L3 3"/>
+    </g>
+  </svg>
+  <div class="mist m1"></div><div class="mist m2"></div>
+  <div class="mist m3"></div><div class="mist m4"></div>
+  <div class="mist m5"></div><div class="mist m6"></div>
+  <div class="fogbank"></div><div class="fogbank fb2"></div>
+</div>
+
+<!-- Sayfa geneli fotoğraf zemini: rota değiştikçe görsel değişir -->
+<div class="photobg" id="photobg" aria-hidden="true">
+  <div class="photobg-img" id="photobgImg"></div>
+  <div class="photobg-wash"></div>
+</div>
+<div class="dusk" id="dusk"></div>
+
+<div class="grain"></div>
+
+<!-- Scroll'da beliren ince başlık -->
+<div class="topbar" id="topbar"><img src="logo.png" alt="Shire"></div>
+
+<main class="shell">
+
+  <div class="embers" id="embers" aria-hidden="true"></div>
+
+  <!-- ============== ANA SAYFA (kategori seçimi) ============== -->
+  <div id="homeView">
+
+  <!-- ============== HERO ============== -->
+  <header class="hero">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(201,162,75,.30)" stroke-width=".6"/>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(201,162,75,.20)" stroke-width="2.4" stroke-dasharray="1.5 7"/>
+      <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(201,162,75,.14)" stroke-width=".5" stroke-dasharray="18 10"/>
+      <g stroke="rgba(201,162,75,.35)" stroke-width=".7" fill="none">
+        <path d="M100 4 l5 6 -5 6 -5 -6z"/><path d="M100 184 l5 6 -5 6 -5 -6z"/>
+        <path d="M4 100 l6 5 6 -5 -6 -5z"/><path d="M184 100 l6 5 6 -5 -6 -5z"/>
+      </g>
+    </svg>
+
+    <img class="hero-logo" src="logo.png" alt="Shire — Waffle & Coffee">
+
+    <div class="hero-rule">
+      <i></i>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L10 18 L2 10 Z"/><path d="M10 6.5 L13.5 10 L10 13.5 L6.5 10 Z"/></svg>
+      <i></i>
+    </div>
+
+    <p class="kicker">Waffle &amp; Kruvasan</p>
+    <p class="lede" id="lede"></p>
+    <p class="hours" id="hours"></p>
+
+  </header>
+
+  <!-- ============== KAPI SEÇİMİ (kategoriler) ============== -->
+  <section class="hub" id="hub">
+    <div class="hub-intro">
+      <p class="hub-kicker">Diyarı Keşfet</p>
+      <h2 class="hub-title">Bir Kapı Seçin</h2>
+    </div>
+    <p class="hub-sub">Her kapı, menünün başka bir köşesine açılır.</p>
+    <div class="portal-list" id="portals"></div>
+  </section>
+
+  </div><!-- /#homeView -->
+
+  <!-- ============== KATEGORİ SAYFASI ============== -->
+  <div id="catView" hidden>
+    <div class="catbanner" id="catBanner">
+      <button class="catback" id="catBack" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"/></svg>
+        <span>Kategoriler</span>
+      </button>
+      <div class="catbanner-text">
+        <h1 id="catBannerTitle"></h1>
+        <p id="catBannerNote"></p>
+      </div>
+    </div>
+    <section class="cat-products" id="catProducts"></section>
+  </div>
+
+  <!-- ============== ALT BİLGİ ============== -->
+  <footer class="foot">
+    <img class="foot-logo" src="logo.png" alt="Shire">
+    <div class="links" id="links"></div>
+    <small id="addr"></small>
+    <small>Fiyatlarımıza KDV dâhildir · Menü bilgilendirme amaçlıdır</small>
+    <button class="admin-link" id="adminOpen">Yönetim</button>
+  </footer>
+</main>
+
+<!-- ============== SHIRE VİTRİN (reels) ============== -->
+<div class="vit" id="vitView" hidden>
+  <div class="vit-top">
+    <button class="vit-btn" id="vitBack" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"/></svg>
+      <span>Kapılar</span>
+    </button>
+    <span class="vit-title" id="vitTitle"></span>
+    <button class="vit-snd" id="vitSnd" type="button" aria-label="Sesi aç">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="s-off" d="M17 9.5l4.5 5M21.5 9.5l-4.5 5"/><path class="s-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    </button>
+  </div>
+  <div class="vit-feed" id="vitFeed"></div>
+  <div class="vit-hint" id="vitHint" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 L12 8 L18 14"/></svg>
+    <span>Kaydırın</span>
+  </div>
+</div>
+
+<!-- ============== ÜRÜN DETAY ============== -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+  <div class="sheet-card">
+    <div class="sheet-photo" id="sheetPhoto"><span>FOTOĞRAF ALANI</span><div class="veil"></div></div>
+    <div class="sheet-body">
+      <p class="sheet-cat" id="sheetCat"></p>
+      <h2 class="sheet-name" id="sheetName"></h2>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <p class="sheet-kcal" id="sheetKcal"></p>
+      <p class="sheet-price" id="sheetPrice"></p>
+      <button class="sheet-close" id="sheetClose">Kapat</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====================== YÖNETİCİ PANELİ ====================== -->
+<div class="panel" id="panel" role="dialog" aria-modal="true">
+  <div class="panel-wrap" id="panelWrap"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ============== GİRİŞ ANİMASYONU: Durin Kapıları ============== -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-bg"></div>
+  <div class="splash-mist sm1"></div>
+  <div class="splash-mist sm2"></div>
+  <div class="splash-inner">
+    <div class="splash-stage">
+      <div class="door-frame layer" id="doorFrame"></div>
+      <div class="leaf leafL layer" id="doorWingL"></div>
+      <div class="leaf leafR layer" id="doorWingR"></div>
+
+      <div class="splash-motes" id="splashMotes"></div>
+      <div class="light-burst"></div>
+      <div class="door-emblem">
+        <div class="emblem-halo"></div>
+        <img src="logo.png" alt="Shire">
+      </div>
+
+      <div class="door-reflect">
+        <svg viewBox="0 0 400 250" preserveAspectRatio="none">
+          <g class="dl-line dl-fine">
+            <path d="M25 5 L25 245 L195 245 L195 5"/>
+            <path d="M375 5 L375 245 L205 245 L205 5"/>
+            <path d="M150 245 L150 88 M250 245 L250 88"/>
+            <path d="M120 245 L120 50 M280 245 L280 50"/>
+          </g>
+        </svg>
+        <div class="reflect-fade"></div>
+      </div>
+    </div>
+
+    <p class="mellon">Mellon</p>
+  </div>
+</div>
+
+
+<!-- Giriş animasyonu: modülden bağımsız çalışır, sayfa açılır açılmaz başlar -->
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+
+/* ---------------------- Giriş animasyonu: Durin Kapıları üreticisi ----------------------
+   Kaynak: kullanıcının sağladığı detaylı prosedürel çizim — burada altın/yeşil
+   temaya uyarlanmış hâliyle kullanılıyor (sınıf isimleri dl-line/dl-fine/dl-dots/dl-dust).
+   ---------------------------------------------------------------------------------- */
+const doorP = (d, c='dl-line') => `<path class="${c}" d="${d}"/>`;
+const doorC = (x,y,r,c='dl-fine') => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}" fill="none"/>`;
+let _dseed = 20260826;
+const doorRnd = () => ((_dseed = (_dseed*1664525+1013904223) % 4294967296) / 4294967296);
+
+function buildDoorFrame(){
+  const cx=200, cy=215;
+  let s = '';
+
+  /* kemer bantları */
+  s += doorP('M58,215 A142,142 0 0 1 342,215');
+  s += doorP('M64,215 A136,136 0 0 1 336,215','dl-line');
+  s += doorP('M69,215 A131,131 0 0 1 331,215','dl-fine');
+  s += doorP('M85,215 A115,115 0 0 1 315,215','dl-fine');
+  s += doorP('M88,215 A112,112 0 0 1 312,215','dl-fine dl-dots');
+  s += doorP('M96,215 A104,104 0 0 1 304,215');
+  s += doorP('M50,215 A150,150 0 0 1 350,215','dl-fine');
+
+  /* kemer üzerindeki rün işaretleri */
+  const G = [
+    'M0,-8 V8 M0,-2 L6,-8','M0,-8 V8 M-6,4 L0,-1 L6,4','M0,-8 V8 M0,3 A5,5 0 0 0 0,-3',
+    'M-5,-8 L0,0 L5,-8 M0,0 V8','M0,-8 V8 M-5,-6 L0,-1 M5,-6 L0,-1','M0,-8 V8 M-4,8 H4 M-4,-8 H4',
+    'M0,-8 V2 A4,4 0 1 0 -4,6','M-4,-8 A6,6 0 0 1 4,-2 L-4,4 A6,6 0 0 0 4,8','M0,-8 V8 M-5,0 H5',
+    'M0,-8 C6,-4 6,2 0,8 M0,-8 C-6,-4 -6,2 0,8','M-5,-7 L5,-7 M0,-7 V8 M-4,3 L0,8 L4,3'
+  ];
+  const N = 31, r = 123;
+  for(let i=0;i<N;i++){
+    const a = Math.PI*(1-(i+.5)/N);
+    const x = cx + r*Math.cos(a), y = cy - r*Math.sin(a);
+    const rot = 90 - a*180/Math.PI;
+    const g = G[Math.floor(doorRnd()*G.length)];
+    s += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(.92)">${doorP(g,'dl-fine')}</g>`;
+  }
+
+  /* sütun (sol) — sağa aynalanacak */
+  let col = '';
+  col += doorP('M44,186 H112 V206 H44 Z');
+  col += doorP('M48,206 C52,212 54,214 56,216 H100 C102,214 104,212 108,206');
+  col += doorP('M44,192 H112','dl-fine');
+  col += doorP('M50,196 C56,192 60,196 58,202','dl-fine');
+  col += doorP('M106,196 C100,192 96,196 98,202','dl-fine');
+  col += doorP('M56,216 V496 M100,216 V496');
+  for(let i=1;i<=4;i++){ const x = 56 + i*(44/5); col += doorP(`M${x.toFixed(1)},224 V488`,'dl-fine'); }
+  [268,340,412].forEach(y=>{ col += doorP(`M56,${y} H100`,'dl-fine'); });
+  col += doorP('M40,496 H116 V512 H40 Z');
+  col += doorP('M44,512 H112','dl-fine');
+  col += doorP('M34,512 H122 V528 H34 Z');
+  col += doorP('M38,520 H118','dl-fine');
+  s += col;
+  s += `<g transform="translate(400,0) scale(-1,1)">${col}</g>`;
+
+  /* zemin */
+  s += doorP('M26,528 H374');
+  s += doorP('M20,534 H380','dl-fine');
+  s += doorP('M60,534 L46,548 M340,534 L354,548','dl-fine');
+
+  /* kemer omuz kıvrımları */
+  s += doorP('M58,215 C40,206 34,190 40,176 C46,166 60,168 60,180','dl-fine');
+  s += doorP('M342,215 C360,206 366,190 360,176 C354,166 340,168 340,180','dl-fine');
+
+  return `<svg viewBox="0 0 400 620" aria-hidden="true">${s}</svg>`;
+}
+
+function buildDoorWing(id){
+  let s = '';
+  s += `<defs>
+    <g id="dleaf${id}">
+      ${doorP('M0,0 C9,-5 17,-17 15,-31 C3,-29 -4,-17 0,0 Z','dl-fine')}
+      ${doorP('M0,0 C4,-11 9,-21 15,-31','dl-fine')}
+    </g>
+    <g id="dcurl${id}">
+      ${doorP('M0,0 C8,-3 13,-10 9,-16 C6,-20 -1,-19 -1,-13 C-1,-9 3,-8 5,-11','dl-fine')}
+    </g>
+    <clipPath id="dclip${id}"><path d="M96,215 A104,104 0 0 1 304,215 V500 H96 Z"/></clipPath>
+  </defs>`;
+
+  let art = '';
+  art += doorP('M96,215 A104,104 0 0 1 304,215 V500 H96 Z');
+  art += doorP('M106,215 A94,94 0 0 1 294,215 V492 H106 Z','dl-line');
+  art += doorP('M114,215 A86,86 0 0 1 286,215 V484 H114 Z','dl-fine');
+  art += doorP('M120,215 A80,80 0 0 1 280,215 V478 H120 Z','dl-fine dl-dots');
+  art += doorP('M200,111 V500','dl-fine');
+  [180,300,420].forEach(y=>{ art += doorP(`M194,${y} L200,${y-8} L206,${y} L200,${y+8} Z`,'dl-fine'); });
+
+  let w1='M118,470', w2='M118,470';
+  for(let i=0;i<4;i++){ w1+=' q10,-13 20,0 q10,13 20,0'; w2+=' q10,13 20,0 q10,-13 20,0'; }
+  art += doorP(w1,'dl-fine') + doorP(w2,'dl-fine');
+  for(let i=0;i<5;i++){ art += doorC(118+i*40,470,2.4); }
+  art += doorP('M112,458 H288','dl-fine');
+
+  let vine = '';
+  vine += doorP('M130,496 C130,430 152,412 166,368 C178,330 168,300 150,276 C136,258 128,236 132,214','dl-line');
+  vine += doorP('M112,494 C116,446 132,432 152,420 C172,408 182,392 184,366','dl-fine');
+  vine += doorP('M170,496 C172,464 184,452 192,436','dl-fine');
+  vine += doorP('M144,352 C132,344 126,330 128,314','dl-fine');
+  const leaves = [
+    [133,470,-30,.85],[151,424,-55,.95],[166,382,-18,1.0],[172,344,28,.85],
+    [160,300,62,.9],[146,262,42,.8],[133,226,12,.72],
+    [124,440,-72,.7],[151,422,-86,.75],[176,398,-42,.7],[184,370,-8,.66],
+    [176,470,-34,.6],[128,316,78,.62]
+  ];
+  leaves.forEach(([x,y,a,k])=>{ vine += `<use href="#dleaf${id}" transform="translate(${x},${y}) rotate(${a}) scale(${k})"/>`; });
+  vine += `<use href="#dcurl${id}" transform="translate(132,214) rotate(-14)"/>`;
+  vine += `<use href="#dcurl${id}" transform="translate(184,366) rotate(120) scale(.8)"/>`;
+  vine += `<use href="#dcurl${id}" transform="translate(192,436) rotate(155) scale(.7)"/>`;
+  [[141,398],[147,396],[144,391],[157,318],[163,316],[160,311]].forEach(([x,y])=>{
+    vine += doorC(x,y,2.6);
+  });
+  art += vine;
+  art += `<g transform="translate(400,0) scale(-1,1)">${vine}</g>`;
+
+  const sx=200, sy=338;
+  art += doorP(`M${sx},${sy-56} L${sx+7},${sy-6} L${sx+56},${sy} L${sx+7},${sy+6} L${sx},${sy+56} L${sx-7},${sy+6} L${sx-56},${sy} L${sx-7},${sy-6} Z`);
+  art += `<g transform="rotate(45 ${sx} ${sy})">${doorP(`M${sx},${sy-40} L${sx+5},${sy-5} L${sx+40},${sy} L${sx+5},${sy+5} L${sx},${sy+40} L${sx-5},${sy+5} L${sx-40},${sy} L${sx-5},${sy-5} Z`,'dl-line')}</g>`;
+  for(let i=0;i<8;i++){
+    const a=(22.5+i*45)*Math.PI/180;
+    art += doorP(`M${(sx+14*Math.cos(a)).toFixed(1)},${(sy+14*Math.sin(a)).toFixed(1)} L${(sx+30*Math.cos(a)).toFixed(1)},${(sy+30*Math.sin(a)).toFixed(1)}`,'dl-fine');
+  }
+  art += doorC(sx,sy,11) + doorC(sx,sy,5);
+  art += doorC(sx,sy,66,'dl-fine dl-dots') + doorC(sx,sy,72);
+
+  art += doorP('M154,198 A50,50 0 0 1 246,198','dl-line');
+  art += doorP('M162,202 A42,42 0 0 1 238,202','dl-fine');
+  art += doorP('M144,202 A56,56 0 0 1 256,202','dl-fine dl-dots');
+  for(let i=0;i<7;i++){
+    const a=Math.PI*(1-(i+.5)/7);
+    const x1=200+38*Math.cos(a), y1=196-38*Math.sin(a);
+    const x2=200+50*Math.cos(a), y2=196-50*Math.sin(a);
+    art += doorP(`M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}`,'dl-fine');
+  }
+  art += doorP('M200,126 L204,142 L220,146 L204,150 L200,166 L196,150 L180,146 L196,142 Z','dl-line');
+  [[168,172],[232,172],[200,178]].forEach(([x,y])=>{
+    art += doorP(`M${x},${y-7} L${x+2.5},${y-2.5} L${x+7},${y} L${x+2.5},${y+2.5} L${x},${y+7} L${x-2.5},${y+2.5} L${x-7},${y} L${x-2.5},${y-2.5} Z`,'dl-fine');
+  });
+
+  for(let i=0;i<26;i++){
+    const x=110+doorRnd()*180, y=130+doorRnd()*350, r=(.8+doorRnd()*1.4).toFixed(1), d=(doorRnd()*2.4).toFixed(2);
+    art += `<circle class="dl-dust" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" style="animation-delay:${d}s"/>`;
+  }
+
+  return `<svg viewBox="0 0 400 620" aria-hidden="true">${s}<g clip-path="url(#dclip${id})">${art}</g></svg>`;
+}
+
+/* ---------------------- Giriş animasyonu (kapı) ---------------------- */
+(function splash(){
+  const el = $('#splash'); if(!el) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.remove(); return; }
+
+  $('#doorFrame').innerHTML = buildDoorFrame();
+  _dseed = 20260826;
+  $('#doorWingL').innerHTML = buildDoorWing('L');
+  _dseed = 20260826;
+  $('#doorWingR').innerHTML = buildDoorWing('R');
+
+  const motes = $('#splashMotes');
+  if(motes){
+    let html='';
+    for(let i=0;i<15;i++){
+      const s=(Math.random()*2.6+1.5).toFixed(1);
+      const warm = Math.random()>.32;
+      const color = warm ? 'rgba(235,217,166,.95)' : 'rgba(226,236,224,.9)';
+      html += `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;
+        background:radial-gradient(circle,${color},rgba(201,162,75,0) 72%);
+        animation-duration:${(Math.random()*2.2+2.4).toFixed(1)}s;
+        animation-delay:-${(Math.random()*2.4).toFixed(1)}s"></i>`;
+    }
+    motes.innerHTML = html;
+  }
+
+  document.body.style.overflow = 'hidden';
+  let done = false;
+  function finish(){
+    if(done) return; done = true;
+    document.body.style.overflow = '';
+    el.remove();
+  }
+  setTimeout(finish, 5050);   /* .95 gecikme + 2.3 açılış + .95 bekleme + .8 karartma */
+  el.addEventListener('click', ()=>{
+    if(done) return;
+    el.style.transition = 'opacity .25s ease';
+    el.style.opacity = '0';
+    setTimeout(finish, 260);
+  }, {once:true});
+})();
+})();
+</script>
+<script type="module">
+/* ============================================================
+   SHIRE DİJİTAL MENÜ — VERİ + YÖNLENDİRME + YÖNETİCİ PANELİ
+   Giriş : Firebase Authentication (e-posta + şifre)
+   Veri  : Cloud Firestore (Storage kullanılmıyor)
+     • shire/menu       → işletme bilgileri + kategoriler + ürünler
+     • covers/{katId}   → kategori kapak görseli ( __hub = ana sayfa kapağı )
+     • images/{urunId}  → ürün kartındaki küçük fotoğraf
+     • photos/{urunId}  → ürünün tam boy fotoğrafı (ürün açılınca iner)
+     • vitrin/…         → Shire Vitrin videoları (ayrıntı: "SHIRE VİTRİN" bölümü)
+   Sayfalar arası geçiş: #/<kategoriId> ve #/vitrin adres çubuğu ile yönetilir.
+   Yönetici hesabı Firebase Console → Authentication → Users'tan eklenir.
+   ============================================================ */
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+         sendPasswordResetEmail, setPersistence, browserLocalPersistence }
+  from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, getDocs, Bytes }
+  from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDGBVA9e69x2HTuZRqf-HqRA42iv6IhBXY",
+  authDomain: "shire-16f92.firebaseapp.com",
+  projectId: "shire-16f92",
+  storageBucket: "shire-16f92.firebasestorage.app",
+  messagingSenderId: "979367807400",
+  appId: "1:979367807400:web:3c7b39a1148e51be8f359d"
+};
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+setPersistence(auth, browserLocalPersistence).catch(()=>{});
+
+const MENU_DOC  = doc(db, "shire", "menu");
+const COVER_COL = "covers";
+const IMG_COL   = "images";    /* kartlarda görünen küçük hâli */
+const PHOTO_COL = "photos";    /* tam boy, yalnızca ürün açılınca iner */
+const HUB_ID    = "__hub";
+const KEY       = "shire_menu_v2";   /* çevrimdışı yedek (yalnızca okuma) */
+
+/* Kapak görselleri (Orta Dünya esintili, kategoriye özel) */
+const IMG_HUB       = "hub.jpg";
+const IMG_WAFFLE    = "waffle.jpg";
+const IMG_ICECEKLER = "icecekler.jpg";
+const IMG_KAHVE     = "kahve.jpg";
+const LOGO          = "logo.png";
+
+/* ---- Varsayılan içerik (panel ilk açıldığında bu görünür) ---- */
+const DEFAULTS = {
+  business:{
+    lede:"Taze çekilmiş çekirdek, sıcak demir ve uzun sohbetler için kurulmuş küçük bir diyar.",
+    hours:"HER GÜN 09.00 — 24.00",
+    phone:"", instagram:"", maps:"", address:"",
+    hubImg: IMG_HUB
+  },
+  categories:[
+    {id:"waffle", name:"Waffle", note:"Sıcak demirde, siparişten sonra pişer.", img:IMG_WAFFLE, visible:true, items:[
+      {id:"i1", name:"Shire Klasik", desc:"Belçika hamuru, sütlü ve bitter çikolata, çilek, muz, fındık kırığı.", price:"280 ₺", kcal:"620", img:"", tag:"Şefin Seçimi", visible:true},
+      {id:"i2", name:"Çilek Tarlası", desc:"Beyaz çikolata sos, taze çilek, frambuaz ve krema.", price:"310 ₺", kcal:"580", img:"", tag:"", visible:true},
+      {id:"i3", name:"Fındık Ocağı", desc:"Bol fındık kreması, kavrulmuş fındık, karamel akıtma.", price:"320 ₺", kcal:"710", img:"", tag:"", visible:true},
+      {id:"i4", name:"Kara Orman", desc:"Bitter çikolata, vişne, kakao toprağı, sade krema.", price:"330 ₺", kcal:"660", img:"", tag:"", visible:true},
+      {id:"i5", name:"Tuzlu Waffle", desc:"Kaşar, dana füme, mantar, közlenmiş biber; yanında yeşillik.", price:"295 ₺", kcal:"540", img:"", tag:"", visible:true}
+    ]},
+    {id:"icecekler", name:"İçecekler", note:"Soğuk kahveler, milkshake'ler ve ferahlatıcı olanlar.", img:IMG_ICECEKLER, visible:true, items:[
+      {id:"i11", name:"Ice Latte", desc:"Espresso, soğuk süt, bol buz.", price:"145 ₺", kcal:"170", img:"", tag:"", visible:true},
+      {id:"i12", name:"Cold Brew", desc:"16 saat soğuk demleme, düşük asit.", price:"150 ₺", kcal:"15", img:"", tag:"", visible:true},
+      {id:"i13", name:"Limonata", desc:"Taze sıkılmış limon, nane.", price:"110 ₺", kcal:"120", img:"", tag:"", visible:true},
+      {id:"i14", name:"Çikolatalı Milkshake", desc:"Bitter çikolata, krema, kakao.", price:"185 ₺", kcal:"520", img:"", tag:"", visible:true},
+      {id:"i15", name:"Çilekli Milkshake", desc:"Taze çilek püresi, vanilya dondurma.", price:"185 ₺", kcal:"480", img:"", tag:"", visible:true},
+      {id:"i16", name:"Oreo Milkshake", desc:"Kırılmış bisküvi, krema, süt.", price:"200 ₺", kcal:"610", img:"", tag:"", visible:true}
+    ]},
+    {id:"kahve", name:"Kahveler", note:"Günlük kavrulmuş çekirdek, tek origin.", img:IMG_KAHVE, visible:true, items:[
+      {id:"i6", name:"Espresso", desc:"Tek shot, yoğun ve kısa.", price:"90 ₺", kcal:"5", img:"", tag:"", visible:true},
+      {id:"i7", name:"Filtre Kahve", desc:"Günün çekirdeği, V60 demleme.", price:"115 ₺", kcal:"10", img:"", tag:"", visible:true},
+      {id:"i8", name:"Flat White", desc:"Çift shot, ipeksi süt dokusu.", price:"140 ₺", kcal:"160", img:"", tag:"", visible:true},
+      {id:"i9", name:"Latte", desc:"Yumuşak, sütlü, dengeli.", price:"135 ₺", kcal:"190", img:"", tag:"", visible:true},
+      {id:"i10", name:"Türk Kahvesi", desc:"Bakır cezvede, yanında lokum.", price:"95 ₺", kcal:"40", img:"", tag:"", visible:true}
+    ]}
+  ]
+};
+
+/* ---------------------- Yardımcılar ---------------------- */
+const $  = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid = () => Math.random().toString(36).slice(2,9);
+let DATA = null, ADMIN_ON = false, TAB = "urun", EDIT = null, CEDIT = null, BIZ_HUB_DRAFT = undefined;
+let IMGS = {}, COVERS = {}, DOC_EXISTS = false, LAST_ERR = "";
+/* Ölçüler kaydırma karesinde değil, rota değişince alınır */
+let IN_CAT = false, BAR_TH = 320, HERO_H = 520;
+let refreshMetrics = ()=>{};
+
+const clone = o => JSON.parse(JSON.stringify(o));
+const isData = v => typeof v === 'string' && v.startsWith('data:');
+
+/* Görseller ayrı dokümanlarda durur: menü dokümanı 1 MB sınırına takılmasın diye
+   yazarken ayıklanır, okurken geri eklenir. Dosya yolu olan görseller (logo.png, waffle.jpg …)
+   kısacık olduğu için menü dokümanında kalır. */
+function stripImgs(d){
+  const c = clone(d);
+  if(isData(c.business.hubImg)) c.business.hubImg = "";
+  c.categories.forEach(cat => {
+    if(isData(cat.img)) cat.img = "";
+    (cat.items||[]).forEach(it => { delete it.img; delete it.full; });
+  });
+  return c;
+}
+function withImgs(d){
+  const c = clone(d);
+  if(COVERS[HUB_ID]) c.business.hubImg = COVERS[HUB_ID];
+  c.categories.forEach(cat => {
+    if(COVERS[cat.id]) cat.img = COVERS[cat.id];
+    (cat.items||[]).forEach(it => { it.img = IMGS[it.id] || ""; });
+  });
+  return c;
+}
+
+const PHOTOS = {};   /* açılan ürünlerin tam boy fotoğrafı, oturum boyunca saklanır */
+
+async function loadAll(col){
+  try{
+    const snap = await getDocs(collection(db, col));
+    const m = {}; snap.forEach(d => { m[d.id] = d.data().data || ""; });
+    return m;
+  }catch(e){ return {}; }
+}
+async function loadPhoto(id, imgEl){
+  if(PHOTOS[id]){ imgEl.src = PHOTOS[id]; return; }
+  try{
+    const s = await getDoc(doc(db, PHOTO_COL, id));
+    const d = s.exists() ? (s.data().data || "") : "";
+    if(d){ PHOTOS[id] = d; if(imgEl.isConnected && sheet.dataset.item === id) imgEl.src = d; }
+  }catch(e){ /* küçük önizleme ekranda kalır */ }
+}
+
+/* Yazma hatasının sebebini açıkça söyler: sessizce kaybolmasın */
+function fsErr(e, what){
+  const c = (e && e.code) || "";
+  LAST_ERR = (c || (e && e.message) || "bilinmeyen") + " · " + new Date().toLocaleTimeString("tr-TR");
+  if(c.includes("permission-denied"))   return what + " kaydedilemedi: yetkiniz yok (Firestore kuralları)";
+  if(c.includes("invalid-argument") ||
+     c.includes("resource-exhausted"))  return what + " çok büyük, daha küçük bir görsel seçin";
+  if(c.includes("unavailable") ||
+     c.includes("network"))             return "Bağlantı yok, kaydedilemedi";
+  return what + " kaydedilemedi";
+}
+
+async function putImg(id, thumb, full){
+  try{
+    if(thumb){
+      await setDoc(doc(db, IMG_COL,   id), { data:thumb, at:Date.now() });
+      await setDoc(doc(db, PHOTO_COL, id), { data:full || thumb, at:Date.now() });
+    }else{
+      await deleteDoc(doc(db, IMG_COL,   id)).catch(()=>{});
+      await deleteDoc(doc(db, PHOTO_COL, id)).catch(()=>{});
+    }
+    IMGS[id] = thumb || ""; delete PHOTOS[id];
+    return true;
+  }catch(e){ toast(fsErr(e, "Fotoğraf")); return false; }
+}
+async function delImg(id){
+  try{ await deleteDoc(doc(db, IMG_COL, id)); }catch(e){}
+  try{ await deleteDoc(doc(db, PHOTO_COL, id)); }catch(e){}
+  delete IMGS[id]; delete PHOTOS[id];
+}
+async function putCover(id, dataUrl){
+  try{
+    if(isData(dataUrl)){ await setDoc(doc(db, COVER_COL, id), { data:dataUrl, at:Date.now() }); COVERS[id] = dataUrl; }
+    else{ await deleteDoc(doc(db, COVER_COL, id)).catch(()=>{}); delete COVERS[id]; }
+    return true;
+  }catch(e){ toast(fsErr(e, "Kapak görseli")); return false; }
+}
+async function delCover(id){ try{ await deleteDoc(doc(db, COVER_COL, id)); }catch(e){} delete COVERS[id]; }
+
+function cacheRead(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function cacheWrite(d){ try{ localStorage.setItem(KEY, JSON.stringify(stripImgs(d))); }catch(e){} }
+
+async function saveData(msg){
+  if(!auth.currentUser){ toast("Önce giriş yapın"); return false; }
+  route({keep:true});
+  try{
+    const flat = stripImgs(DATA);
+    await setDoc(MENU_DOC, { business:flat.business, categories:flat.categories, at:Date.now() });
+    DOC_EXISTS = true;
+    toast(msg || "Kaydedildi");
+    return true;
+  }catch(e){
+    LAST_ERR = ((e && e.code) || "bilinmeyen") + " · " + new Date().toLocaleTimeString("tr-TR");
+    toast(e.code === 'permission-denied' ? "Yetkiniz yok (Firestore kuralları)" : "Kaydedilemedi");
+    return false;
+  }
+}
+
+/* Firebase hata kodlarını okunur Türkçeye çevirir */
+function authMsg(err){
+  const c = (err && err.code) || "";
+  if(c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return "E-posta veya şifre hatalı";
+  if(c.includes('invalid-email'))          return "E-posta adresi geçersiz";
+  if(c.includes('missing-password'))       return "Şifre girin";
+  if(c.includes('too-many-requests'))      return "Çok fazla deneme, biraz bekleyin";
+  if(c.includes('network-request-failed')) return "İnternet bağlantısı yok";
+  if(c.includes('user-disabled'))          return "Bu hesap kapatılmış";
+  if(c.includes('operation-not-allowed'))  return "E-posta/şifre girişi Console'da açık değil";
+  return "Giriş yapılamadı";
+}
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1800); }
+
+/* Fotoğrafı küçültüp veriye gömer */
+function shrink(file, max=900, q=.82){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>{ const i=new Image();
+      i.onload=()=>{ const sc=Math.min(1,max/Math.max(i.width,i.height));
+        const c=document.createElement('canvas'); c.width=i.width*sc; c.height=i.height*sc;
+        c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+        res(c.toDataURL('image/jpeg',q)); };
+      i.onerror=rej; i.src=r.result; };
+    r.onerror=rej; r.readAsDataURL(file);
+  });
+}
+
+/* ---------------------- Ortak parçalar ---------------------- */
+function visibleCats(){ return DATA.categories.filter(c=>c.visible!==false && c.items.some(i=>i.visible!==false)); }
+
+function thumb(it){
+  return it.img
+    ? `<div class="thumb"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" decoding="async"></div>`
+    : `<div class="thumb empty"><span>FOTOĞRAF</span></div>`;
+}
+function itemCard(it, catId){
+  return `
+    <button class="item" data-cat="${catId}" data-id="${it.id}">
+      ${thumb(it)}
+      <span class="item-name">${esc(it.name)}</span>
+      ${it.desc?`<span class="item-desc">${esc(it.desc)}</span>`:``}
+      ${it.tag?`<span class="badge">${esc(it.tag)}</span>`:``}
+      <span class="item-foot">
+        ${it.kcal?`<span class="kcal">${esc(it.kcal)} KCAL</span>`:``}
+        <span class="price">${esc(it.price)}</span>
+      </span>
+    </button>`;
+}
+function artStyle(img){ return img ? ` style="background-image:url('${esc(img)}')"` : ''; }
+function artClass(base, img){ return img ? base : base+' tex-empty'; }
+
+/* Sayfa geneli fotoğraf zemini: rota değişince çağrılır */
+function setPhotoBG(img){
+  const el = $('#photobgImg');
+  el.className = 'photobg-img' + (img ? '' : ' tex-empty');
+  el.style.backgroundImage = img ? `url('${img}')` : '';
+}
+
+function renderFooter(){
+  const b=DATA.business, L=[];
+  if(b.instagram) L.push(`<a href="${esc(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
+  if(b.phone)     L.push(`<a href="tel:${esc(b.phone.replace(/\s/g,''))}">Bizi Arayın</a>`);
+  if(b.maps)      L.push(`<a href="${esc(b.maps)}" target="_blank" rel="noopener">Yorum Yazın</a>`);
+  $('#links').innerHTML = L.join('');
+  $('#addr').textContent = b.address || "";
+}
+
+/* ---------------------- ANA SAYFA (hub) ---------------------- */
+function renderHome(){
+  const b = DATA.business;
+  $('#lede').textContent  = b.lede || "";
+  $('#hours').textContent = b.hours || "";
+
+  setPhotoBG(b.hubImg || IMG_HUB);
+
+  const cats = visibleCats();
+  const doors = cats.map(c=>`
+    <button class="portal" type="button" data-go="${c.id}">
+      <div class="${artClass('portal-img', c.img)}"${artStyle(c.img)}></div>
+      <div class="portal-fade"></div>
+      <div class="portal-text">
+        <h3>${esc(c.name)}</h3>
+        ${c.note?`<p>${esc(c.note)}</p>`:``}
+        <span class="portal-cta">Menüyü Gör<i>→</i></span>
+      </div>
+    </button>`).join('');
+  const vd = vitDoor();   /* Shire Vitrin kapısı */
+  $('#portals').innerHTML = (VIT.pos === "end" ? doors + vd : vd + doors) || `<p class="empty-note">Menü hazırlanıyor.</p>`;
+}
+
+/* ---------------------- KATEGORİ SAYFASI ---------------------- */
+function renderCategoryPage(cat){
+  setPhotoBG(cat.img);
+  $('#catBannerTitle').textContent = cat.name;
+  $('#catBannerNote').textContent  = cat.note || "";
+
+  const items = cat.items.filter(i=>i.visible!==false);
+  $('#catProducts').innerHTML = `
+    <div class="cat-rule" style="margin:0 auto 20px"><i></i><b></b><i></i></div>
+    <div class="items">
+      ${items.map(it=>itemCard(it, cat.id)).join('') || `<p class="empty-note">Bu kategoride henüz ürün yok.</p>`}
+    </div>`;
+}
+
+/* ---------------------- YÖNLENDİRME (router) ---------------------- */
+const bar = $('#topbar');
+function currentCatFromHash(){
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  if(!h) return null;
+  return DATA.categories.find(c=>c.id===h && c.visible!==false) || null;
+}
+function route(opts){
+  renderFooter();
+  if(vitrinRoute()){ bar.classList.remove('show'); return; }   /* vitrin kendi tam ekranında */
+  const cat = currentCatFromHash();
+  if(cat){
+    $('#homeView').hidden = true;
+    $('#catView').hidden  = false;
+    renderCategoryPage(cat);
+    $('#catBack span').textContent = BACK_TO ? VIT.name : "Kategoriler";
+    bar.innerHTML = `<button class="topbar-back" id="topbarBack" type="button" aria-label="Kategorilere dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"/></svg></button><img src="${LOGO}" alt="Shire"><span class="topbar-catname">${esc(cat.name)}</span>`;
+  }else{
+    BACK_TO = "";
+    $('#homeView').hidden = false;
+    $('#catView').hidden  = true;
+    renderHome();
+    bar.innerHTML = `<img src="${LOGO}" alt="Shire">`;
+  }
+  bar.classList.remove('show');
+  if(!opts || !opts.keep) window.scrollTo(0,0);
+  refreshMetrics();
+  if(cat) spotlight();   /* vitrinden gelindiyse ürünü göster */
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e=>{
+  if(e.target.closest('#catBack') || e.target.closest('#topbarBack')){ location.hash = BACK_TO || ''; return; }
+  const portal = e.target.closest('.portal[data-go]');
+  if(portal){ location.hash = '/'+portal.dataset.go; }
+});
+
+/* Tek kaydırma dinleyicisi: üst başlık, fotoğraf zemini ve alacakaranlık aynı
+   karede hesaplanır. Yerleşim ölçüleri yalnızca rota/pencere değişince okunur;
+   her karede okumak tarayıcıyı sayfayı baştan hesaplamaya zorluyordu. */
+const root = document.documentElement;
+(function scrollFx(){
+  let tick=false, moving=false, stopTimer=null;
+  let lastBar=null, lastDusk=-1, lastPhoto=-1, maxScroll=1;
+
+  const measure = ()=>{
+    maxScroll = Math.max(1, document.body.scrollHeight - innerHeight);
+    HERO_H = document.querySelector('.hero')?.offsetHeight || 520;
+    IN_CAT = !$('#catView').hidden;
+    /* Kategori sayfasında hero yok; üst başlık daha erken belirir */
+    BAR_TH = IN_CAT ? Math.max(160, ($('#catBanner')?.offsetHeight || 280) - 70) : 320;
+  };
+
+  const frame = ()=>{
+    tick = false;
+    const y = scrollY;
+
+    const showBar = y > BAR_TH;
+    if(showBar !== lastBar){ bar.classList.toggle('show', showBar); lastBar = showBar; }
+
+    const d = Math.round(Math.min(1, y/maxScroll) * 14) * 3 / 100;      /* %3 adım */
+    if(d !== lastDusk){ root.style.setProperty('--dusk', d); lastDusk = d; }
+
+    /* Fotoğraf zemini: kategori sayfasında baştan görünür, ana sayfada
+       hero'nun altına inince belirir. */
+    const raw = IN_CAT ? 1 : Math.max(0, Math.min(1, (y - HERO_H*0.42) / Math.max(1, HERO_H*0.5)));
+    const po = Math.round(raw * 20) / 20;                                /* %5 adım */
+    if(po !== lastPhoto){ root.style.setProperty('--photo-opacity', po); lastPhoto = po; }
+  };
+
+  refreshMetrics = ()=>{ measure(); lastBar=null; lastDusk=-1; lastPhoto=-1; frame(); };
+
+  addEventListener('scroll', ()=>{
+    /* Parmak kaydırırken süs animasyonları duraklar (bkz. .scrolling) */
+    if(!moving){ moving = true; root.classList.add('scrolling'); }
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(()=>{ moving = false; root.classList.remove('scrolling'); }, 180);
+    if(!tick){ tick = true; requestAnimationFrame(frame); }
+  }, {passive:true});
+  addEventListener('resize', ()=>refreshMetrics(), {passive:true});
+  refreshMetrics();
+})();
+
+(function embers(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let html='';
+  const N = innerWidth < 520 ? 10 : 16;
+  for(let i=0;i<N;i++){
+    const s=(Math.random()*2.4+1.6).toFixed(1);
+    html += `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;
+      animation-duration:${(Math.random()*22+20).toFixed(0)}s;
+      animation-delay:-${(Math.random()*40).toFixed(0)}s"></i>`;
+  }
+  $('#embers').innerHTML = html;
+})();
+
+/* Ürün detayı */
+const sheet = $('#sheet');
+function openItem(catId, id){
+  const c = DATA.categories.find(x=>x.id===catId); if(!c) return;
+  const it = c.items.find(x=>x.id===id); if(!it) return;
+  const ph = $('#sheetPhoto');
+  ph.querySelector('img')?.remove();
+  sheet.dataset.item = id;
+  if(it.img){ ph.classList.remove('empty'); ph.querySelector('span').style.display='none';
+    const im=new Image(); im.decoding='async'; im.src=it.img; im.alt=it.name; ph.prepend(im);
+    loadPhoto(id, im);                    /* tam boy yalnızca burada iner */
+  }else{ ph.classList.add('empty'); ph.querySelector('span').style.display=''; }
+  $('#sheetCat').textContent   = c.name;
+  $('#sheetName').textContent  = it.name;
+  $('#sheetDesc').textContent  = it.desc || "";
+  $('#sheetKcal').textContent  = it.kcal ? it.kcal + " KCAL" : "";
+  $('#sheetPrice').textContent = it.price;
+  sheet.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeItem(){ sheet.classList.remove('open'); document.body.style.overflow=''; }
+$('#catProducts').addEventListener('click', e=>{
+  const b=e.target.closest('.item'); if(!b) return; openItem(b.dataset.cat, b.dataset.id);
+});
+$('#sheetClose').addEventListener('click', closeItem);
+sheet.addEventListener('click', e=>{ if(e.target===sheet) closeItem(); });
+addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeItem(); } });
+
+/* ====================== YÖNETİCİ PANELİ ====================== */
+const panel = $('#panel'), wrap = $('#panelWrap');
+$('#adminOpen').addEventListener('click', ()=>{ panel.classList.add('open'); document.body.style.overflow='hidden'; drawPanel(); });
+function closePanel(){ panel.classList.remove('open'); document.body.style.overflow=''; }
+
+function drawPanel(){
+  if(!ADMIN_ON){ wrap.innerHTML = loginView(); return; }
+  wrap.innerHTML = `
+    <h2>Yönetim</h2>
+    <p class="sub">Menüyü buradan güncelleyin</p>
+    <div class="tabs">
+      <button data-tab="urun"      aria-selected="${TAB==='urun'}">Ürünler</button>
+      <button data-tab="kategori"  aria-selected="${TAB==='kategori'}">Kategoriler</button>
+      <button data-tab="vitrin"    aria-selected="${TAB==='vitrin'}">Vitrin</button>
+      <button data-tab="isletme"   aria-selected="${TAB==='isletme'}">İşletme</button>
+    </div>
+    ${TAB==='urun' ? productsView() : TAB==='kategori' ? catsView() : TAB==='vitrin' ? vitrinView() : bizView()}
+    <div class="panel-foot">
+      <button class="btn" id="pClose">Menüye dön</button>
+      <button class="btn danger" id="pLogout">Çıkış</button>
+    </div>`;
+}
+function loginView(){
+  return `<h2>Yönetici Girişi</h2><p class="sub">Menüyü düzenlemek için giriş yapın</p>
+    <div class="field"><label>E-posta</label><input id="lUser" type="email" inputmode="email" autocomplete="username" placeholder="ornek@shire.com"></div>
+    <div class="field"><label>Şifre</label><input id="lPass" type="password" autocomplete="current-password"></div>
+    <div class="btn-row"><button class="btn primary" id="lGo" style="flex:1">Giriş yap</button>
+    <button class="btn" id="pClose">Kapat</button></div>
+    <button class="btn" id="lReset" style="width:100%;margin-top:10px">Şifremi unuttum</button>`;
+}
+
+/* --- Ürünler --- */
+function productsView(){
+  return `<p class="hint">Ürünü düzenleyin, sırasını değiştirin, geçici olarak gizleyin veya silin. Gizli ürünler menüde görünmez.</p>
+  ${EDIT ? itemForm() : `<button class="btn primary" id="addItem" style="width:100%;margin-bottom:14px">+ Yeni ürün ekle</button>`}
+  ${DATA.categories.map(c=>`
+    <div style="margin:18px 0 6px">
+      <label style="font-family:var(--carve);font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase">${esc(c.name)}</label>
+    </div>
+    ${c.items.length? c.items.map((it,ix)=>`
+      <div class="card ${it.visible===false?'off':''}">
+        <div class="card-top">
+          ${it.img?`<img src="${esc(it.img)}" alt="">`:`<div class="card-ph"></div>`}
+          <div style="flex:1;min-width:0">
+            <b>${esc(it.name)}</b>
+            <span>${esc(it.price)}${it.kcal?` · ${esc(it.kcal)} kcal`:''}</span>
+          </div>
+        </div>
+        <div class="mini">
+          <button data-act="edit" data-c="${c.id}" data-i="${it.id}">Düzenle</button>
+          <button data-act="up"   data-c="${c.id}" data-i="${it.id}" ${ix===0?'disabled':''}>▲</button>
+          <button data-act="down" data-c="${c.id}" data-i="${it.id}" ${ix===c.items.length-1?'disabled':''}>▼</button>
+          <button data-act="vis"  data-c="${c.id}" data-i="${it.id}" class="${it.visible===false?'':'on'}">${it.visible===false?'Gizli':'Açık'}</button>
+          <button data-act="del"  data-c="${c.id}" data-i="${it.id}" class="del">Sil</button>
+        </div>
+      </div>`).join('') : `<p class="hint">Bu kategoride ürün yok.</p>`}
+  `).join('')}`;
+}
+function itemForm(){
+  const it = EDIT.item;
+  return `<div class="card">
+    <div class="field"><label>Ürün adı</label><input id="fName" value="${esc(it.name)}"></div>
+    <div class="field"><label>Açıklama</label><textarea id="fDesc">${esc(it.desc)}</textarea></div>
+    <div class="row2">
+      <div class="field"><label>Fiyat</label><input id="fPrice" value="${esc(it.price)}" placeholder="280 ₺"></div>
+      <div class="field"><label>Kalori</label><input id="fKcal" value="${esc(it.kcal)}" inputmode="numeric" placeholder="620"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Kategori</label>
+        <select id="fCat">${DATA.categories.map(c=>`<option value="${c.id}" ${c.id===EDIT.catId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>Rozet (isteğe bağlı)</label><input id="fTag" value="${esc(it.tag)}" placeholder="Şefin Seçimi"></div>
+    </div>
+    <div class="field"><label>Fotoğraf</label>
+      <input id="fImg" type="file" accept="image/*">
+      <div id="fPrev">${it.img?`<img class="preview" src="${esc(it.img)}">`:''}</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="fSave" style="flex:1">Kaydet</button>
+      ${it.img?`<button class="btn" id="fImgDel">Fotoğrafı kaldır</button>`:''}
+      <button class="btn" id="fCancel">Vazgeç</button>
+    </div>
+  </div>`;
+}
+
+/* --- Kategoriler --- */
+function catsView(){
+  return `<p class="hint">Kategori ekleyin, kapak görseli koyun, sırasını değiştirin veya kapatın. Kapalı ve ürünsüz kategoriler menüde hiç görünmez.</p>
+  ${CEDIT ? catForm() : `<button class="btn primary" id="addCat" style="width:100%;margin-bottom:14px">+ Yeni kategori ekle</button>`}
+  ${DATA.categories.map((c,ix)=>`
+    <div class="card ${c.visible===false?'off':''}">
+      <div class="card-top">
+        ${c.img?`<img src="${esc(c.img)}" alt="">`:`<div class="card-ph"></div>`}
+        <div style="flex:1;min-width:0">
+          <b>${esc(c.name)}</b><span>${c.items.length} ürün${c.visible===false?' · kapalı':''}</span>
+        </div>
+      </div>
+      <div class="mini">
+        <button data-cact="edit" data-c="${c.id}">Düzenle</button>
+        <button data-cact="up"   data-c="${c.id}" ${ix===0?'disabled':''}>▲</button>
+        <button data-cact="down" data-c="${c.id}" ${ix===DATA.categories.length-1?'disabled':''}>▼</button>
+        <button data-cact="vis"  data-c="${c.id}" class="${c.visible===false?'':'on'}">${c.visible===false?'Kapalı':'Açık'}</button>
+        <button data-cact="del"  data-c="${c.id}" class="del">Sil</button>
+      </div>
+    </div>`).join('')}`;
+}
+function catForm(){
+  const c = CEDIT.cat;
+  return `<div class="card">
+    <div class="field"><label>Kategori adı</label><input id="gName" value="${esc(c.name)}" placeholder="Örn. Tatlılar"></div>
+    <div class="field"><label>Kısa not (isteğe bağlı)</label><input id="gNote" value="${esc(c.note)}" placeholder="Kısa açıklama"></div>
+    <div class="field"><label>Kapak görseli</label>
+      <input id="gImg" type="file" accept="image/*">
+      <div id="gPrev">${c.img?`<img class="preview" src="${esc(c.img)}">`:''}</div>
+      <p class="hint" style="margin:8px 0 0">Bu görsel hem ana sayfadaki kapı kartında hem kategori sayfasının üst kısmında kullanılır.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="gSave" style="flex:1">Kaydet</button>
+      ${c.img?`<button class="btn" id="gImgDel">Görseli kaldır</button>`:''}
+      <button class="btn" id="gCancel">Vazgeç</button>
+    </div>
+  </div>`;
+}
+
+/* --- İşletme --- */
+function bizView(){
+  const b=DATA.business;
+  const hubPrev = BIZ_HUB_DRAFT!==undefined ? BIZ_HUB_DRAFT : b.hubImg;
+  return `<p class="hint">Ana sayfadaki not, çalışma saatleri ve iletişim bağlantıları. Boş bıraktığınız bağlantı menüde görünmez.</p>
+  <div class="card">
+    <div class="field"><label>Ana sayfa notu</label><textarea id="bLede">${esc(b.lede)}</textarea></div>
+    <div class="field"><label>Çalışma saatleri</label><input id="bHours" value="${esc(b.hours)}" placeholder="HER GÜN 09.00 — 24.00"></div>
+    <div class="field"><label>Telefon</label><input id="bPhone" value="${esc(b.phone)}" placeholder="+90 5xx xxx xx xx"></div>
+    <div class="field"><label>Instagram bağlantısı</label><input id="bIg" value="${esc(b.instagram)}" placeholder="https://instagram.com/..."></div>
+    <div class="field"><label>Google Maps / yorum bağlantısı</label><input id="bMaps" value="${esc(b.maps)}" placeholder="https://maps.app.goo.gl/..."></div>
+    <div class="field"><label>Adres</label><input id="bAddr" value="${esc(b.address)}" placeholder="Mahalle, Cadde No · Şehir"></div>
+    <div class="field"><label>Kategoriler sayfası kapak görseli</label>
+      <input id="bHubImg" type="file" accept="image/*">
+      <div id="bHubPrev">${hubPrev?`<img class="preview" src="${esc(hubPrev)}">`:''}</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="bSave" style="flex:1">Kaydet</button>
+      ${hubPrev?`<button class="btn" id="bHubImgDel">Kapak görselini kaldır</button>`:''}
+    </div>
+  </div>
+  ${diagView()}
+  <div class="card">
+    <p class="hint" style="margin:0 0 10px">Her şeyi başlangıç haline döndürür. Eklediğiniz ürünler, fotoğraflar ve vitrin videoları silinir.</p>
+    <button class="btn danger" id="bReset" style="width:100%">Varsayılana dön</button>
+  </div>`;
+}
+
+/* --- Tanılama: Firestore'un gerçekte ne yaptığını gösterir --- */
+function diagView(){
+  const u = auth.currentUser;
+  const covers = Object.keys(COVERS);
+  const cats = DATA.categories.map(c =>
+    esc(c.name) + ": " + (COVERS[c.id] ? "Firestore" : (c.img ? "dosyadan" : "yok"))
+  ).join(" · ");
+  const row = (k,v) => `<div style="display:flex;gap:10px;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(201,162,75,.14)"><span style="color:var(--muted)">${k}</span><b style="text-align:right">${v}</b></div>`;
+  return `<div class="card">
+    <p class="hint" style="margin:0 0 10px">Tanılama — bir sorun olursa buradaki satırları paylaşın.</p>
+    <div style="font-size:11px;line-height:1.5">
+      ${row("Giriş", u ? "var" : "YOK")}
+      ${row("Menü dokümanı", DOC_EXISTS ? "Firestore'da var" : "YOK")}
+      ${row("Kapak görselleri", covers.length + " kayıt")}
+      ${row("Ürün fotoğrafları", Object.keys(IMGS).length + " kayıt")}
+      ${row("Son hata", LAST_ERR ? esc(LAST_ERR) : "—")}
+    </div>
+    <p class="hint" style="margin:10px 0 0">Kategori kapakları: ${cats}</p>
+  </div>`;
+}
+
+/* --- Panel olayları --- */
+panel.addEventListener('click', async e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  const id = t.id;
+
+  if(id==='pClose'){ closePanel(); return; }
+  if(id==='pLogout'){
+    EDIT=null; CEDIT=null; BIZ_HUB_DRAFT=undefined; TAB='urun';
+    try{ await signOut(auth); }catch(e){}
+    drawPanel(); return;
+  }
+  if(id==='lGo'){
+    const mail=$('#lUser').value.trim(), pass=$('#lPass').value;
+    if(!mail || !pass){ toast("E-posta ve şifre gerekli"); return; }
+    t.disabled=true; t.textContent="Giriş yapılıyor…";
+    try{ await signInWithEmailAndPassword(auth, mail, pass); }   /* panel onAuthStateChanged ile yenilenir */
+    catch(err){ t.disabled=false; t.textContent="Giriş yap"; toast(authMsg(err)); }
+    return;
+  }
+  if(id==='lReset'){
+    const mail=$('#lUser').value.trim();
+    if(!mail){ toast("Önce e-posta adresinizi yazın"); return; }
+    try{ await sendPasswordResetEmail(auth, mail); toast("Sıfırlama bağlantısı e-postanıza gönderildi"); }
+    catch(err){ toast(authMsg(err)); }
+    return;
+  }
+  if(t.dataset.tab){ TAB=t.dataset.tab; EDIT=null; CEDIT=null; BIZ_HUB_DRAFT=undefined; drawPanel(); return; }
+
+  /* Ürün işlemleri */
+  if(id==='addItem'){
+    EDIT={catId:DATA.categories[0]?.id, isNew:true, item:{id:uid(),name:"",desc:"",price:"",kcal:"",img:"",tag:"",visible:true}};
+    drawPanel(); return;
+  }
+  if(t.dataset.act){
+    const c = DATA.categories.find(x=>x.id===t.dataset.c);
+    const ix = c.items.findIndex(x=>x.id===t.dataset.i);
+    const it = c.items[ix];
+    const a = t.dataset.act;
+    if(a==='edit'){ EDIT={catId:c.id, isNew:false, item:{...it}}; drawPanel(); window.scrollTo(0,0); return; }
+    if(a==='up' && ix>0){ c.items.splice(ix-1,0,c.items.splice(ix,1)[0]); }
+    if(a==='down' && ix<c.items.length-1){ c.items.splice(ix+1,0,c.items.splice(ix,1)[0]); }
+    if(a==='vis'){ it.visible = it.visible===false; }
+    if(a==='del'){ if(!confirm(`"${it.name}" silinsin mi?`)) return; c.items.splice(ix,1); await delImg(it.id); }
+    await saveData(); drawPanel(); return;
+  }
+  if(id==='fCancel'){ EDIT=null; drawPanel(); return; }
+  if(id==='fImgDel'){ EDIT.item.img=""; EDIT.item.full=""; EDIT.imgDirty=true; drawPanel(); return; }
+  if(id==='fSave'){
+    const it = EDIT.item;
+    it.name=$('#fName').value.trim(); it.desc=$('#fDesc').value.trim();
+    it.price=$('#fPrice').value.trim(); it.kcal=$('#fKcal').value.trim(); it.tag=$('#fTag').value.trim();
+    if(!it.name){ toast("Ürün adı gerekli"); return; }
+    const newCat=$('#fCat').value;
+    const old = DATA.categories.find(c=>c.id===EDIT.catId);
+    /* Önce fotoğraf: yazılamazsa ürüne hiç dokunma */
+    if(EDIT.imgDirty && !(await putImg(it.id, it.img, it.full))) return;
+    delete it.full;
+    if(!EDIT.isNew && old){ const j=old.items.findIndex(x=>x.id===it.id); if(j>-1) old.items.splice(j,1); }
+    DATA.categories.find(c=>c.id===newCat).items.push(it);                                   /* tam boy menü dokümanına yazılmaz */
+    EDIT=null; await saveData("Ürün kaydedildi"); drawPanel(); return;
+  }
+
+  /* Kategori işlemleri */
+  if(id==='addCat'){
+    CEDIT = {isNew:true, cat:{id:uid(), name:"", note:"", img:"", visible:true, items:[]}};
+    drawPanel(); return;
+  }
+  if(id==='gCancel'){ CEDIT=null; drawPanel(); return; }
+  if(id==='gImgDel'){ CEDIT.cat.img=""; CEDIT.imgDirty=true; drawPanel(); return; }
+  if(id==='gSave'){
+    const c = CEDIT.cat;
+    c.name=$('#gName').value.trim(); c.note=$('#gNote').value.trim();
+    if(!c.name){ toast("Kategori adı gerekli"); return; }
+    /* Önce görsel: yazılamazsa menüye hiç dokunma, kullanıcı yeniden denesin */
+    if(CEDIT.imgDirty && !(await putCover(c.id, c.img))) return;
+    if(CEDIT.isNew){ DATA.categories.push(c); }
+    else{ const i=DATA.categories.findIndex(x=>x.id===c.id); if(i>-1) DATA.categories[i]=c; }
+    CEDIT=null; await saveData("Kategori kaydedildi"); drawPanel(); return;
+  }
+  if(t.dataset.cact){
+    const ix = DATA.categories.findIndex(x=>x.id===t.dataset.c), c = DATA.categories[ix], a=t.dataset.cact;
+    if(a==='edit'){ CEDIT={isNew:false, cat:{...c}}; drawPanel(); window.scrollTo(0,0); return; }
+    if(a==='up' && ix>0){ DATA.categories.splice(ix-1,0,DATA.categories.splice(ix,1)[0]); }
+    if(a==='down' && ix<DATA.categories.length-1){ DATA.categories.splice(ix+1,0,DATA.categories.splice(ix,1)[0]); }
+    if(a==='vis'){ c.visible = c.visible===false; }
+    if(a==='del'){ if(!confirm(`"${c.name}" kategorisi ve içindeki ${c.items.length} ürün silinsin mi?`)) return;
+      for(const it of c.items) await delImg(it.id);
+      await delCover(c.id);
+      DATA.categories.splice(ix,1); }
+    await saveData(); drawPanel(); return;
+  }
+
+  /* İşletme */
+  if(id==='bHubImgDel'){ BIZ_HUB_DRAFT=null; drawPanel(); return; }
+  if(id==='bSave'){
+    const newHub = BIZ_HUB_DRAFT!==undefined ? BIZ_HUB_DRAFT : DATA.business.hubImg;
+    Object.assign(DATA.business,{
+      lede:$('#bLede').value.trim(), hours:$('#bHours').value.trim(), phone:$('#bPhone').value.trim(),
+      instagram:$('#bIg').value.trim(), maps:$('#bMaps').value.trim(), address:$('#bAddr').value.trim(),
+      hubImg: newHub || IMG_HUB
+    });
+    if(BIZ_HUB_DRAFT !== undefined) await putCover(HUB_ID, newHub || "");
+    BIZ_HUB_DRAFT = undefined;
+    await saveData("İşletme bilgileri kaydedildi"); drawPanel(); return;
+  }
+  if(id==='bReset'){
+    if(!confirm("Tüm menü başlangıç haline dönsün mü?")) return;
+    for(const k of Object.keys(IMGS))   await delImg(k);
+    for(const k of Object.keys(COVERS)) await delCover(k);
+    await resetVitrin();
+    DATA = withImgs(clone(DEFAULTS)); BIZ_HUB_DRAFT=undefined; await saveData("Sıfırlandı"); drawPanel(); return;
+  }
+});
+
+/* Fotoğraf seçimi (ürün / kategori / işletme kapak görseli) */
+panel.addEventListener('change', async e=>{
+  const id = e.target.id;
+  const f  = e.target.files && e.target.files[0]; if(!f) return;
+
+  if(id==='fImg'){
+    try{
+      const th = await shrink(f, 360, .72);                  /* kartlarda görünen küçük hâli */
+      let full = await shrink(f, 900, .78);                  /* ürün açılınca gösterilen hâli */
+      if(full.length > 900000) full = await shrink(f, 700, .72);
+      if(full.length > 950000){ toast("Fotoğraf çok büyük, daha küçük bir görsel seçin"); return; }
+      EDIT.item.img = th; EDIT.item.full = full; EDIT.imgDirty = true;
+      $('#fPrev').innerHTML = `<img class="preview" src="${th}">`;
+      toast("Fotoğraf hazır, kaydetmeyi unutmayın");
+    }catch(err){ toast("Fotoğraf yüklenemedi"); }
+    return;
+  }
+  if(id==='gImg' || id==='bHubImg'){
+    try{
+      let d = await shrink(f, 1100, .72);
+      if(d.length > 900000) d = await shrink(f, 850, .66);   /* Firestore doküman sınırı 1 MB */
+      if(d.length > 950000){ toast("Görsel çok büyük, daha küçük bir dosya seçin"); return; }
+      if(id==='gImg'){ CEDIT.cat.img = d; CEDIT.imgDirty = true; $('#gPrev').innerHTML = `<img class="preview" src="${d}">`; }
+      else{ BIZ_HUB_DRAFT = d; $('#bHubPrev').innerHTML = `<img class="preview" src="${d}">`; }
+      toast("Görsel hazır, kaydetmeyi unutmayın");
+    }catch(err){ toast("Görsel yüklenemedi"); }
+    return;
+  }
+});
+panel.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && (e.target.id==='lPass'||e.target.id==='lUser')) $('#lGo')?.click();
+});
+
+/* ============================================================
+   SHIRE VİTRİN — reels tarzı video kapısı
+   Menü dokümanından tamamen ayrıdır; mevcut kayıtlara dokunmaz.
+   Veri: Cloud Firestore → "vitrin" koleksiyonu (Storage kullanılmıyor)
+     • vitrin/config          → kapı adı, not, buton yazısı, video listesi
+     • vitrin/{vid}           → videonun kapak karesi (poster)
+     • vitrin/{vid}_{0..n-1}  → videonun ~1 MB'lık ham parçaları (Bytes)
+   İzleyicide tasarruf:
+     • tek <video> öğesi, o an izlenen karta taşınır (tek çözücü, az bellek)
+     • video ancak kartta ~0,2 sn durulunca iner; hızla geçilenler inmez
+     • sıradaki video yalnızca mevcut oynamaya başlayınca önceden iner
+     • inen video ve kapak tarayıcı önbelleğine (Cache API) yazılır:
+       aynı müşteri tekrar açınca Firestore'dan yeniden inmez
+   ============================================================ */
+const VIT_COL    = "vitrin";
+const VIT_DOC    = doc(db, VIT_COL, "config");
+const VIT_HASH   = "vitrin";
+const VIT_KEY    = "shire_vitrin_v1";
+const VCACHE     = "shire-vitrin-v1";
+const CHUNK      = 1000000;            /* Firestore doküman sınırı 1 MiB */
+const VID_MAX_MB = 10;
+const VID_MAX    = VID_MAX_MB * 1048576;
+const VIT_DEF = {
+  name:"Shire Vitrin", note:"Lezzetlerimizi kısa videolarla keşfedin.",
+  cta:"Lezzeti Deneyimle", pos:"start", visible:true, reels:[]
+};
+const CORNERS = [["br","Sağ alt"],["bl","Sol alt"],["tr","Sağ üst"],["tl","Sol üst"]];
+
+function normVit(v){
+  const o = Object.assign(clone(VIT_DEF), clone(v || {}));   /* JSON kopyası: undefined alan kalmaz */
+  if(!Array.isArray(o.reels)) o.reels = [];
+  delete o.at;
+  return o;
+}
+let VIT = normVit((()=>{ try{ return JSON.parse(localStorage.getItem(VIT_KEY)); }catch(e){ return null; } })());
+let VIT_OPEN = false, FOCUS = null, BACK_TO = "", REDIT = null, VBUSY = false;
+const POSTERS = {}, POSTER_JOBS = {};
+const VV = { list:[], ix:-1, video:null, sound:false, userPaused:false, dwell:0, pre:0, io:null, sig:"",
+             urls:new Map(), jobs:new Map() };
+const vitView = $('#vitView'), vitFeed = $('#vitFeed');
+
+const hashId    = () => decodeURIComponent(location.hash.replace(/^#\/?/,''));
+const liveReels = () => VIT.reels.filter(r => r.visible!==false && r.vid && (r.n > 0 || r.src));
+const itemLive  = f => !!f && f.cat.visible!==false && f.it.visible!==false;
+const mb        = n => (n/1048576).toFixed(1).replace('.', ',') + " MB";
+const vidType   = f => (/quicktime/i.test(f.type) || /\.mov$/i.test(f.name)) ? "video/mp4" : (f.type || "video/mp4");
+function findItem(itemId){
+  for(const c of DATA.categories){ const it = (c.items||[]).find(i=>i.id===itemId); if(it) return {cat:c, it}; }
+  return null;
+}
+function vitCache(){ try{ localStorage.setItem(VIT_KEY, JSON.stringify(VIT)); }catch(e){} }
+
+/* ---- Tarayıcı önbelleği (https gerekir; yoksa sessizce atlanır) ---- */
+const cReq = k => new Request(new URL("__vitrin/" + k, location.href).href);
+async function cGet(k, asText){
+  try{
+    const r = await (await caches.open(VCACHE)).match(cReq(k));
+    return r ? (asText ? await r.text() : await r.blob()) : null;
+  }catch(e){ return null; }
+}
+async function cPut(k, body, type){
+  try{ await (await caches.open(VCACHE)).put(cReq(k), new Response(body, {headers:{"Content-Type": type || "application/octet-stream"}})); }catch(e){}
+}
+async function cDel(k){ try{ await (await caches.open(VCACHE)).delete(cReq(k)); }catch(e){} }
+async function pruneCache(){   /* silinmiş videoları önbellekten de temizler */
+  try{
+    const live = new Set(VIT.reels.map(r=>r.vid));
+    const c = await caches.open(VCACHE);
+    for(const k of await c.keys()){
+      const m = k.url.match(/__vitrin\/[vp]\/([^/?#]+)$/);
+      if(m && !live.has(m[1])) c.delete(k);
+    }
+  }catch(e){}
+}
+
+/* ---- Kapak karesi (poster) ---- */
+function paintPoster(vid, p){
+  if(!p) return;
+  document.querySelectorAll(`[data-pv="${vid}"]`).forEach(el=>{
+    el.style.backgroundImage = `url("${p}")`; el.classList.remove('tex-empty');
+  });
+}
+function loadPoster(vid){
+  if(!vid) return Promise.resolve("");
+  if(POSTERS[vid] !== undefined) return Promise.resolve(POSTERS[vid]);
+  return POSTER_JOBS[vid] || (POSTER_JOBS[vid] = (async()=>{
+    let p = await cGet("p/"+vid, true);
+    if(p == null){
+      try{
+        const s = await getDoc(doc(db, VIT_COL, vid));
+        p = s.exists() ? (s.data().poster || "") : "";
+        if(p) cPut("p/"+vid, p, "text/plain");
+      }catch(e){ delete POSTER_JOBS[vid]; return ""; }
+    }
+    POSTERS[vid] = p; delete POSTER_JOBS[vid];
+    paintPoster(vid, p);
+    return p;
+  })());
+}
+
+/* ---- Video verisi: önbellek → yoksa parçalar paralel iner ---- */
+function paintPct(vid, p){
+  const b = vitFeed.querySelector(`.reel[data-vid="${vid}"] .reel-load b`);
+  if(b) b.textContent = Math.round(p*100) + "%";
+}
+function reelURL(r){
+  if(r.src) return Promise.resolve(r.src);
+  if(VV.urls.has(r.vid)) return Promise.resolve(VV.urls.get(r.vid));
+  if(VV.jobs.has(r.vid)) return VV.jobs.get(r.vid);
+  const job = (async()=>{
+    let blob = await cGet("v/"+r.vid);
+    if(!blob || !blob.size){
+      let got = 0; paintPct(r.vid, 0);
+      const parts = await Promise.all(Array.from({length:r.n}, (_,i) =>
+        getDoc(doc(db, VIT_COL, r.vid+"_"+i)).then(s=>{
+          if(!s.exists()) throw new Error("eksik parça");
+          paintPct(r.vid, ++got / r.n);
+          return s.data().b.toUint8Array();
+        })));
+      blob = new Blob(parts, {type: r.type || "video/mp4"});
+      cPut("v/"+r.vid, blob, r.type || "video/mp4");
+    }
+    const url = URL.createObjectURL(blob);
+    VV.urls.set(r.vid, url);
+    return url;
+  })();
+  VV.jobs.set(r.vid, job);
+  job.finally(()=>VV.jobs.delete(r.vid)).catch(()=>{});
+  return job;
+}
+/* Bellekte yalnızca önceki / şimdiki / sonraki video tutulur */
+function trimURLs(ix){
+  const keep = new Set([ix-1, ix, ix+1].map(k => VV.list[k]?.vid));
+  for(const [vid, url] of VV.urls) if(!keep.has(vid)){ URL.revokeObjectURL(url); VV.urls.delete(vid); }
+}
+
+/* ---- Tek paylaşılan <video> öğesi ---- */
+const vSlide = () => VV.ix >= 0 ? vitFeed.children[VV.ix] : null;
+function vEl(){
+  if(VV.video) return VV.video;
+  const v = document.createElement('video');
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+  ["playsinline","webkit-playsinline","muted","disablepictureinpicture","disableremoteplayback"].forEach(a=>v.setAttribute(a,""));
+  v.addEventListener('playing', ()=>{
+    const s = vSlide(); if(s){ s.classList.add('ready'); s.classList.remove('paused','loading'); }
+    clearTimeout(VV.pre); VV.pre = setTimeout(prefetchNext, 1200);
+  });
+  v.addEventListener('waiting', ()=>vSlide()?.classList.add('loading'));
+  v.addEventListener('timeupdate', ()=>{
+    const i = vSlide()?.querySelector('.reel-bar i');
+    if(i && v.duration) i.style.transform = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`;
+  });
+  v.addEventListener('error', ()=>{
+    if(!v.getAttribute('src')) return;
+    const s = vSlide(); if(s){ s.classList.remove('loading'); s.classList.add('failed'); }
+  });
+  return VV.video = v;
+}
+function vPlay(){
+  const v = VV.video; if(!v || !v.getAttribute('src')) return;
+  v.muted = !VV.sound;
+  const p = v.play();
+  if(p) p.catch(err=>{
+    if(!err || err.name !== "NotAllowedError") return;      /* kaydırınca kesilen oynatma: sorun değil */
+    if(!v.muted){ VV.sound = false; syncSnd(); v.muted = true; v.play().catch(()=>{}); }   /* tarayıcı sesliye izin vermedi */
+    else vSlide()?.classList.add('paused');
+  });
+}
+function prefetchNext(){
+  if(!VIT_OPEN) return;
+  const c = navigator.connection;
+  if(c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;   /* veri tasarrufu modunda önden indirme yok */
+  const n = VV.list[VV.ix+1];
+  if(n && !n.src) reelURL(n).catch(()=>{});
+  loadPoster(VV.list[VV.ix+2]?.vid);
+}
+function setActive(ix){
+  if(ix === VV.ix || !VV.list[ix]) return;
+  vSlide()?.classList.remove('ready','paused','loading');
+  VV.ix = ix; VV.userPaused = false;
+  clearTimeout(VV.dwell); clearTimeout(VV.pre);
+  const v = vEl();
+  v.pause(); v.removeAttribute('src'); v.load();
+  const s = vitFeed.children[ix];
+  s.insertBefore(v, s.querySelector('.reel-shade'));
+  const bar = s.querySelector('.reel-bar i'); if(bar) bar.style.transform = "scaleX(0)";
+  for(let k = ix-1; k <= ix+1; k++) loadPoster(VV.list[k]?.vid);
+  VV.dwell = setTimeout(()=>startReel(ix), 180);   /* hızla geçilen videolar hiç inmez */
+}
+async function startReel(ix){
+  const r = VV.list[ix], s = vitFeed.children[ix];
+  if(!r || !s || VV.ix !== ix || !VIT_OPEN) return;
+  s.classList.remove('failed'); s.classList.add('loading');
+  const b = s.querySelector('.reel-load b'); if(b) b.textContent = "";
+  let url;
+  try{ url = await reelURL(r); }
+  catch(e){ s.classList.remove('loading'); if(VV.ix === ix) s.classList.add('failed'); return; }
+  if(VV.ix !== ix || !VIT_OPEN){ s.classList.remove('loading'); return; }   /* bu arada başka videoya geçildi */
+  vEl().src = url;
+  if(!VV.userPaused) vPlay();
+  trimURLs(ix);
+}
+
+/* ---- Vitrin görünümü ---- */
+function slideHTML(r, i){
+  const f = findItem(r.itemId), live = itemLive(f);
+  const title = r.title || (f ? f.it.name : "");
+  const sub = live ? [r.title ? f.it.name : "", f.it.price].filter(Boolean).join(" · ") : "";
+  const cn = CORNERS.some(c=>c[0]===r.corner) ? r.corner : "br";
+  const top = cn[0] === "t", p = POSTERS[r.vid];
+  const cta = live ? `
+      <button class="reel-cta c-${cn}" type="button" data-item="${esc(r.itemId)}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg>
+        <span>${esc(VIT.cta)}</span><i aria-hidden="true">→</i>
+      </button>` : "";
+  return `
+    <section class="reel${r.w > r.h ? " wide" : ""}" data-ix="${i}" data-vid="${r.vid}" aria-label="Video ${i+1} / ${VV.list.length}">
+      <div class="reel-poster${p ? "" : " tex-empty"}" data-pv="${r.vid}"${p ? ` style="background-image:url('${p}')"` : ""}></div>
+      <div class="reel-shade"></div>
+      <div class="reel-load" aria-hidden="true"><span></span><b></b></div>
+      <div class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
+      <p class="reel-fail">Video açılamadı. Tekrar denemek için dokunun.</p>
+      ${top ? cta : ""}
+      <div class="reel-foot">
+        ${top ? "" : cta}
+        ${title || sub ? `<div class="reel-cap">${title ? `<b>${esc(title)}</b>` : ""}${sub ? `<span>${esc(sub)}</span>` : ""}</div>` : ""}
+      </div>
+      <div class="reel-bar"><i></i></div>
+    </section>`;
+}
+/* Akışı yalnızca içerik gerçekten değiştiyse yeniden kurar (izlenen video kesilmesin) */
+function renderVitrin(){
+  $('#vitTitle').textContent = VIT.name;
+  const list = liveReels();
+  const sig = JSON.stringify([VIT.cta, list.map(r=>{
+    const f = findItem(r.itemId);
+    return [r.id, r.vid, r.src, r.title, r.corner, itemLive(f) ? [f.it.name, f.it.price] : 0];
+  })]);
+  if(sig === VV.sig) return false;
+  VV.sig = sig;
+  const keep = VV.list[VV.ix]?.id;
+  VV.io?.disconnect();
+  if(VV.video){ VV.video.pause(); VV.video.removeAttribute('src'); VV.video.load(); }
+  clearTimeout(VV.dwell); clearTimeout(VV.pre);
+  VV.list = list; VV.ix = -1;
+  vitFeed.innerHTML = list.map(slideHTML).join('') ||
+    `<div class="vit-empty"><p>Vitrin hazırlanıyor.<br>Yakında burada lezzetli videolar olacak.</p></div>`;
+  if(!list.length) return true;
+  VV.io = new IntersectionObserver(es=>{
+    for(const e of es) if(e.isIntersecting && VIT_OPEN) setActive(+e.target.dataset.ix);
+  }, {root:vitFeed, threshold:.6});
+  vitFeed.querySelectorAll('.reel').forEach(s=>VV.io.observe(s));
+  const at = Math.max(0, list.findIndex(r=>r.id===keep));
+  vitFeed.scrollTop = at * vitFeed.clientHeight;
+  setActive(at);
+  return true;
+}
+function showVitrin(){
+  const first = !VIT_OPEN;
+  if(first){ VIT_OPEN = true; root.classList.add('vit-on'); vitView.hidden = false; closeItem(); }
+  const rebuilt = renderVitrin();
+  if(first && !rebuilt && VV.ix >= 0){
+    vitFeed.scrollTop = VV.ix * vitFeed.clientHeight;   /* geri dönünce kaldığı videodan sürer */
+    if(VV.video && VV.video.getAttribute('src')){ if(!VV.userPaused) vPlay(); }
+    else startReel(VV.ix);
+  }
+  if(first) vitHint();
+}
+function hideVitrin(){
+  if(!VIT_OPEN) return;
+  VIT_OPEN = false;
+  root.classList.remove('vit-on'); vitView.hidden = true;
+  clearTimeout(VV.dwell); clearTimeout(VV.pre);
+  VV.video?.pause();
+}
+function vitrinRoute(){
+  const on = hashId() === VIT_HASH && VIT.visible !== false;
+  if(on) showVitrin(); else hideVitrin();
+  return on;
+}
+function vitHint(){
+  const h = $('#vitHint');
+  let seen = false; try{ seen = !!localStorage.getItem("shire_vit_hint"); }catch(e){}
+  if(VV.list.length < 2 || seen){ h.hidden = true; return; }
+  h.hidden = false;
+  try{ localStorage.setItem("shire_vit_hint", "1"); }catch(e){}
+  setTimeout(()=>{ h.hidden = true; }, 3800);
+}
+function syncSnd(){
+  const b = $('#vitSnd');
+  b.classList.toggle('on', VV.sound);
+  b.setAttribute('aria-label', VV.sound ? "Sesi kapat" : "Sesi aç");
+}
+
+/* Ana sayfadaki kapı: videosu yoksa müşteriye görünmez, yöneticiye not düşer */
+function vitDoor(){
+  if(VIT.visible === false) return "";
+  const list = liveReels();
+  if(!list.length && !auth.currentUser) return "";
+  const vid = list[0]?.vid, p = vid ? POSTERS[vid] : "";
+  if(vid && p === undefined) loadPoster(vid);
+  const note = list.length ? VIT.note : "Henüz video yok — Yönetim › Vitrin'den ekleyin (bu notu yalnızca siz görürsünüz)";
+  return `
+    <button class="portal vit-door" type="button" data-go="${VIT_HASH}">
+      <div class="${artClass('portal-img', p)}"${vid ? ` data-pv="${vid}"` : ""}${artStyle(p)}></div>
+      <div class="portal-fade"></div>
+      <span class="vit-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      <div class="portal-text">
+        <h3>${esc(VIT.name)}</h3>
+        ${note ? `<p>${esc(note)}</p>` : ``}
+        <span class="portal-cta">İzlemeye Başla<i>→</i></span>
+      </div>
+    </button>`;
+}
+
+/* "Lezzeti Deneyimle" → ürünün kategorisine gider, kartı gösterir, detayını açar */
+function goProduct(itemId){
+  const f = findItem(itemId); if(!itemLive(f)) return;
+  FOCUS = itemId; BACK_TO = "/" + VIT_HASH;
+  VV.video?.pause();
+  location.hash = "/" + f.cat.id;
+}
+function spotlight(){
+  if(!FOCUS) return;
+  const id = FOCUS; FOCUS = null;
+  const card = [...document.querySelectorAll('#catProducts .item')].find(b => b.dataset.id === id);
+  if(!card) return;
+  card.scrollIntoView({block:"center"});
+  card.classList.add('spot');
+  setTimeout(()=>openItem(card.dataset.cat, id), 450);
+}
+
+vitFeed.addEventListener('click', e=>{
+  const cta = e.target.closest('.reel-cta');
+  if(cta){ goProduct(cta.dataset.item); return; }
+  const s = e.target.closest('.reel'); if(!s || +s.dataset.ix !== VV.ix) return;
+  if(s.classList.contains('failed')){ startReel(VV.ix); return; }
+  const v = VV.video; if(!v || !v.getAttribute('src')) return;
+  if(v.paused){ VV.userPaused = false; s.classList.remove('paused'); vPlay(); }
+  else{ VV.userPaused = true; v.pause(); s.classList.add('paused'); }
+});
+$('#vitBack').addEventListener('click', ()=>{ location.hash = ''; });
+$('#vitSnd').addEventListener('click', ()=>{
+  VV.sound = !VV.sound; syncSnd();
+  const v = VV.video;
+  if(v && v.getAttribute('src')){ v.muted = !VV.sound; if(v.paused && !VV.userPaused) vPlay(); }
+});
+document.addEventListener('visibilitychange', ()=>{
+  if(!VIT_OPEN || !VV.video) return;
+  if(document.hidden) VV.video.pause(); else if(!VV.userPaused) vPlay();
+});
+addEventListener('keydown', e=>{
+  if(!VIT_OPEN || panel.classList.contains('open')) return;
+  const k = e.key, h = vitFeed.clientHeight;
+  if(k==='ArrowDown' || k==='PageDown'){ e.preventDefault(); vitFeed.scrollBy({top:h, behavior:'smooth'}); }
+  else if(k==='ArrowUp' || k==='PageUp'){ e.preventDefault(); vitFeed.scrollBy({top:-h, behavior:'smooth'}); }
+  else if(k===' ' && !e.target.closest('button')){ e.preventDefault(); vSlide()?.click(); }
+  else if(k==='Escape'){ location.hash = ''; }
+});
+
+/* ---------------------- Vitrin: yönetim ---------------------- */
+async function saveVitrin(msg, next){
+  if(!auth.currentUser){ toast("Önce giriş yapın"); return false; }
+  const data = normVit(next || VIT);
+  try{
+    await setDoc(VIT_DOC, { ...data, at:Date.now() });
+    VIT = data; vitCache(); route({keep:true});
+    toast(msg || "Kaydedildi");
+    return true;
+  }catch(e){ toast(fsErr(e, "Vitrin")); return false; }
+}
+function delVideo(vid, n){
+  if(!vid) return;
+  const jobs = [deleteDoc(doc(db, VIT_COL, vid))];
+  for(let i = 0; i < (n||0); i++) jobs.push(deleteDoc(doc(db, VIT_COL, vid+"_"+i)));
+  Promise.allSettled(jobs);
+  cDel("v/"+vid); cDel("p/"+vid); delete POSTERS[vid];
+  const u = VV.urls.get(vid); if(u){ URL.revokeObjectURL(u); VV.urls.delete(vid); }
+}
+async function resetVitrin(){
+  const old = VIT.reels.slice();
+  if(await saveVitrin("Vitrin sıfırlandı", clone(VIT_DEF))) old.forEach(r=>delVideo(r.vid, r.n));
+}
+/* Videonun süresini, boyutunu ve kapak karesini çıkarır; açılamazsa null */
+function probeVideo(url){
+  return new Promise(res=>{
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = "auto";
+    v.setAttribute('playsinline',''); v.setAttribute('muted','');
+    v.style.cssText = "position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+    let info = null, done = false;
+    const end = ok => {
+      if(done) return; done = true; clearTimeout(timer);
+      v.pause(); v.removeAttribute('src'); v.load(); v.remove();
+      res(ok ? info : null);
+    };
+    const timer = setTimeout(()=>end(!!info), 12000);
+    v.addEventListener('loadedmetadata', ()=>{
+      info = { dur: isFinite(v.duration) ? v.duration : 0, w: v.videoWidth, h: v.videoHeight, poster: "" };
+      if(!v.videoWidth){ end(false); return; }
+      try{ v.currentTime = Math.min(1.2, info.dur * .2) || 0.05; }catch(e){ end(true); }
+    }, {once:true});
+    v.addEventListener('seeked', ()=>{
+      try{
+        const sc = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        info.poster = c.toDataURL('image/jpeg', .74);
+      }catch(e){ /* başka sunucudaki video: kapak karesi alınamaz, sorun değil */ }
+      end(true);
+    }, {once:true});
+    v.addEventListener('error', ()=>end(false), {once:true});
+    document.body.appendChild(v);
+    v.src = url;
+    const p = v.play();   /* iOS veriyi ancak oynatınca yüklemeye başlar */
+    if(p) p.then(()=>v.pause()).catch(()=>{});
+  });
+}
+async function uploadVideo(vid, file, type, poster, onP){
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const n = Math.ceil(buf.length / CHUNK);
+  for(let i = 0; i < n; i++){
+    await setDoc(doc(db, VIT_COL, vid+"_"+i), { b: Bytes.fromUint8Array(buf.subarray(i*CHUNK, (i+1)*CHUNK)) });
+    onP((i+1) / (n+1));
+  }
+  await setDoc(doc(db, VIT_COL, vid), { poster: poster || "", n, type, size: buf.length, at: Date.now() });
+  onP(1);
+  /* Yükleyen cihaz videoyu Firestore'dan yeniden indirmesin */
+  if(poster){ POSTERS[vid] = poster; cPut("p/"+vid, poster, "text/plain"); }
+  cPut("v/"+vid, new Blob([buf], {type}), type);
+}
+
+function itemOpts(catId, cur){
+  const c = DATA.categories.find(x=>x.id===catId);
+  const items = c ? c.items : [];
+  return items.length
+    ? items.map(it=>`<option value="${esc(it.id)}" ${it.id===cur?'selected':''}>${esc(it.name)}${it.visible===false?' (gizli)':''}</option>`).join('')
+    : `<option value="">Bu kategoride ürün yok</option>`;
+}
+function vitrinView(){
+  const v = VIT;
+  const sel = (opts, cur) => opts.map(([k,l])=>`<option value="${k}" ${k===cur?'selected':''}>${l}</option>`).join('');
+  return `<p class="hint">Vitrin, ürün videolarının reels gibi kaydırılarak izlendiği kapıdır. Her videonun köşesinde "${esc(v.cta)}" butonu çıkar; müşteri dokununca seçtiğiniz ürünün menüdeki yerine gider.</p>
+  <div class="card">
+    <div class="field"><label>Kapı adı</label><input id="vName" value="${esc(v.name)}" placeholder="${esc(VIT_DEF.name)}"></div>
+    <div class="field"><label>Kapı notu (isteğe bağlı)</label><input id="vNote" value="${esc(v.note)}" placeholder="${esc(VIT_DEF.note)}"></div>
+    <div class="field"><label>Video üzerindeki buton yazısı</label><input id="vCta" value="${esc(v.cta)}" placeholder="${esc(VIT_DEF.cta)}"></div>
+    <div class="row2">
+      <div class="field"><label>Kapının yeri</label><select id="vPos">${sel([["start","Kapıların başında"],["end","Kapıların sonunda"]], v.pos)}</select></div>
+      <div class="field"><label>Durum</label><select id="vVis">${sel([["on","Açık"],["off","Kapalı"]], v.visible===false?'off':'on')}</select></div>
+    </div>
+    <button class="btn primary" id="vSave" style="width:100%">Kapıyı kaydet</button>
+  </div>
+  ${REDIT ? reelForm() : `<button class="btn primary" id="rAdd" style="width:100%;margin-bottom:14px">+ Yeni video ekle</button>`}
+  ${v.reels.length ? v.reels.map((r,ix)=>reelCard(r, ix, v.reels.length)).join('') : `<p class="hint">Henüz video yok. Kapı, ilk video eklenince müşterilere görünür.</p>`}
+  <p class="hint" style="margin-top:14px">İpucu: dikey (9:16), 10–30 saniyelik, ${VID_MAX_MB} MB'tan küçük MP4 videolar en hızlı açılır. iPhone'da Ayarlar › Kamera › Formatlar › "En Uyumlu" seçiliyse videolar her telefonda oynar.</p>`;
+}
+function reelCard(r, ix, n){
+  const f = findItem(r.itemId), p = POSTERS[r.vid];
+  if(p === undefined) loadPoster(r.vid);
+  const target = f
+    ? `${esc(f.cat.name)} › ${esc(f.it.name)}${itemLive(f) ? '' : ' <span class="warn">(gizli — buton görünmez)</span>'}`
+    : `<span class="warn">Bağlı ürün bulunamadı — düzenleyip yeni ürün seçin</span>`;
+  const info = [r.dur ? Math.round(r.dur)+" sn" : "", r.size ? mb(r.size) : (r.src ? "bağlantı" : "")].filter(Boolean).join(" · ");
+  return `<div class="card ${r.visible===false?'off':''}">
+    <div class="card-top">
+      <div class="card-ph" data-pv="${r.vid}"${p ? ` style="background-image:url('${p}')"` : ''}></div>
+      <div style="flex:1;min-width:0">
+        <b>${esc(r.title || (f ? f.it.name : "Video"))}</b>
+        <span>→ ${target}${info ? ` · ${info}` : ''}</span>
+      </div>
+    </div>
+    <div class="mini">
+      <button data-ract="edit" data-r="${r.id}">Düzenle</button>
+      <button data-ract="up"   data-r="${r.id}" ${ix===0?'disabled':''}>▲</button>
+      <button data-ract="down" data-r="${r.id}" ${ix===n-1?'disabled':''}>▼</button>
+      <button data-ract="vis"  data-r="${r.id}" class="${r.visible===false?'':'on'}">${r.visible===false?'Gizli':'Açık'}</button>
+      <button data-ract="del"  data-r="${r.id}" class="del">Sil</button>
+    </div>
+  </div>`;
+}
+function reelForm(){
+  const E = REDIT, r = E.reel;
+  const catId = E.catId || findItem(r.itemId)?.cat.id || DATA.categories[0]?.id;
+  const p = POSTERS[r.vid] || "";
+  const prev = E.url
+    ? `<video class="vprev" src="${E.url}" muted playsinline loop autoplay></video>`
+    : (r.vid ? `<div class="vprev" data-pv="${r.vid}"${p ? ` style="background-image:url('${p}')"` : ''}></div>` : "");
+  const meta = E.file ? `${E.meta?.dur ? Math.round(E.meta.dur)+" sn · " : ""}${mb(E.file.size)}` : "";
+  return `<div class="card">
+    <div class="field"><label>${r.vid ? "Video (değiştirmek için yeni dosya seçin)" : "Video dosyası"}</label>
+      <input id="rFile" type="file" accept="video/*">
+      <div id="rPrev">${prev}${meta ? `<p class="vmeta">${meta}</p>` : ''}</div>
+    </div>
+    <details class="vdet"${E.src ? ' open' : ''}><summary>Dosya yerine video bağlantısı kullan (isteğe bağlı)</summary>
+      <div class="field" style="margin:0"><input id="rSrc" value="${esc(E.src)}" placeholder="https://…/video.mp4 ya da assets/video.mp4"></div>
+    </details>
+    <div class="field"><label>Başlık (isteğe bağlı)</label><input id="rTitle" value="${esc(r.title || '')}" placeholder="Örn. Çilekli waffle hazırlanıyor"></div>
+    <p class="hint" style="margin:4px 0 8px">"${esc(VIT.cta)}" butonuna dokunan müşteri bu ürüne gider:</p>
+    <div class="row2">
+      <div class="field"><label>Kategori</label><select id="rCat">${DATA.categories.map(c=>`<option value="${c.id}" ${c.id===catId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>Ürün</label><select id="rItem">${itemOpts(catId, r.itemId)}</select></div>
+    </div>
+    <div class="field"><label>Butonun köşesi</label><select id="rCorner">${CORNERS.map(([k,l])=>`<option value="${k}" ${k===(r.corner||'br')?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="vup" id="rProg" hidden><i></i></div>
+    <div class="btn-row">
+      <button class="btn primary" id="rSave" style="flex:1">Kaydet</button>
+      <button class="btn" id="rCancel">Vazgeç</button>
+    </div>
+  </div>`;
+}
+/* Form yeniden çizilmeden önce yazılanlar kaybolmasın */
+function syncReel(){
+  if(!REDIT || !$('#rTitle')) return;
+  const r = REDIT.reel;
+  r.title = $('#rTitle').value.trim(); r.itemId = $('#rItem').value; r.corner = $('#rCorner').value;
+  REDIT.catId = $('#rCat').value; REDIT.src = $('#rSrc').value.trim();
+}
+function dropReelEdit(){
+  if(REDIT?.url) URL.revokeObjectURL(REDIT.url);
+  REDIT = null;
+}
+async function saveReel(btn){
+  const E = REDIT, r = E.reel, src = E.src || "";
+  if(!r.itemId){ toast("Butonun açılacağı ürünü seçin"); return; }
+  if(!E.file && !src && !r.n){ toast("Bir video seçin"); return; }
+  const prog = $('#rProg'), bar = prog?.querySelector('i');
+  const setP = p => { if(bar) bar.style.width = Math.round(p*100) + "%"; btn.textContent = `Yükleniyor %${Math.round(p*100)}`; };
+  const old = { vid:r.vid, n:r.n };
+  let made = null;
+  VBUSY = true;
+  try{
+    if(E.file){
+      if(prog) prog.hidden = false;
+      setP(0);
+      const type = vidType(E.file);
+      made = { vid: uid()+uid(), n: Math.ceil(E.file.size / CHUNK) };
+      await uploadVideo(made.vid, E.file, type, E.poster, setP);
+      Object.assign(r, { vid:made.vid, n:made.n, type, size:E.file.size, dur:Math.round(E.meta?.dur || 0),
+                         w:E.meta?.w || 0, h:E.meta?.h || 0, src:"" });
+    }else if(src && src !== (r.src || "")){
+      btn.textContent = "Bağlantı deneniyor…";
+      const info = await probeVideo(src);
+      if(!info){ VBUSY = false; btn.textContent = "Kaydet"; toast("Bağlantıdaki video açılamadı"); return; }
+      made = { vid: uid()+uid(), n: 0 };
+      await setDoc(doc(db, VIT_COL, made.vid), { poster: info.poster || "", n:0, at:Date.now() });
+      if(info.poster) POSTERS[made.vid] = info.poster;
+      Object.assign(r, { vid:made.vid, n:0, type:"", size:0, dur:Math.round(info.dur || 0), w:info.w || 0, h:info.h || 0, src });
+    }else if(!src && r.src && !E.file){
+      VBUSY = false; toast("Bağlantıyı sildiniz; bir video dosyası seçin"); return;
+    }
+  }catch(e){
+    VBUSY = false; btn.textContent = "Kaydet"; if(prog) prog.hidden = true;
+    toast(fsErr(e, "Video"));
+    if(made) delVideo(made.vid, made.n);
+    return;
+  }
+  const next = clone(VIT);
+  const i = next.reels.findIndex(x=>x.id===r.id);
+  if(i > -1) next.reels[i] = clone(r); else next.reels.push(clone(r));
+  const ok = await saveVitrin(E.isNew ? "Video eklendi" : "Video kaydedildi", next);
+  VBUSY = false;
+  if(!ok){ btn.textContent = "Kaydet"; if(prog) prog.hidden = true; if(made) delVideo(made.vid, made.n); return; }
+  if(made && old.vid) delVideo(old.vid, old.n);   /* değiştirilen eski video Firestore'dan silinir */
+  if(REDIT === E) dropReelEdit();
+  drawPanel();
+}
+
+/* Yükleme sürerken paneldeki düğmeler kilitli (sekme değişip form kaybolmasın) */
+panel.addEventListener('click', e=>{
+  if(VBUSY && e.target.closest('button')){ e.stopPropagation(); e.preventDefault(); toast("Video yükleniyor, lütfen bekleyin"); }
+}, true);
+panel.addEventListener('click', async e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  const id = t.id;
+  if(t.dataset.tab || id==='pLogout'){ if(REDIT){ dropReelEdit(); if(t.dataset.tab) drawPanel(); } return; }
+
+  if(id==='vSave'){
+    syncReel();
+    const next = clone(VIT);
+    Object.assign(next, {
+      name: $('#vName').value.trim() || VIT_DEF.name,
+      note: $('#vNote').value.trim(),
+      cta:  $('#vCta').value.trim()  || VIT_DEF.cta,
+      pos:  $('#vPos').value,
+      visible: $('#vVis').value !== 'off'
+    });
+    if(await saveVitrin("Vitrin kapısı kaydedildi", next)) drawPanel();
+    return;
+  }
+  if(id==='rAdd'){
+    if(!DATA.categories.some(c=>c.items.length)){ toast("Önce menüye ürün ekleyin"); return; }
+    const c = DATA.categories.find(c=>c.items.length);
+    REDIT = { isNew:true, catId:c.id, src:"",
+              reel:{ id:uid(), vid:"", n:0, title:"", itemId:c.items[0].id, corner:"br", visible:true } };
+    drawPanel(); return;
+  }
+  if(id==='rCancel'){ dropReelEdit(); drawPanel(); return; }
+  if(id==='rSave'){ syncReel(); await saveReel(t); return; }
+
+  if(t.dataset.ract){
+    const ix = VIT.reels.findIndex(r=>r.id===t.dataset.r); if(ix < 0) return;
+    const r = VIT.reels[ix], a = t.dataset.ract;
+    if(a==='edit'){
+      dropReelEdit();
+      REDIT = { isNew:false, reel:clone(r), src:r.src || "" };
+      drawPanel(); panel.scrollTop = 0; return;
+    }
+    syncReel();
+    const next = clone(VIT), L = next.reels;
+    if(a==='up' && ix > 0) L.splice(ix-1, 0, L.splice(ix,1)[0]);
+    else if(a==='down' && ix < L.length-1) L.splice(ix+1, 0, L.splice(ix,1)[0]);
+    else if(a==='vis') L[ix].visible = L[ix].visible === false;
+    else if(a==='del'){
+      if(!confirm(`"${r.title || findItem(r.itemId)?.it.name || "Bu video"}" silinsin mi?`)) return;
+      L.splice(ix, 1);
+    }
+    if(await saveVitrin(a==='del' ? "Video silindi" : "", next)){
+      if(a==='del'){ delVideo(r.vid, r.n); if(REDIT?.reel.id === r.id) dropReelEdit(); }
+      drawPanel();
+    }
+    return;
+  }
+});
+panel.addEventListener('change', async e=>{
+  const id = e.target.id;
+  if(id==='rCat'){ $('#rItem').innerHTML = itemOpts(e.target.value, ""); return; }
+  if(id!=='rFile' || !REDIT) return;
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  if(!/^video\//.test(f.type) && !/\.(mp4|mov|m4v|webm)$/i.test(f.name)){ toast("Lütfen bir video dosyası seçin"); e.target.value = ""; return; }
+  if(f.size > VID_MAX){ toast(`Video ${mb(f.size)} — en fazla ${VID_MAX_MB} MB olabilir. Kısaltın ya da 720p kaydedin`); e.target.value = ""; return; }
+  syncReel();
+  const E = REDIT, url = URL.createObjectURL(f);
+  $('#rPrev').innerHTML = `<p class="vmeta">Video inceleniyor…</p>`;
+  const info = await probeVideo(url);
+  if(REDIT !== E){ URL.revokeObjectURL(url); return; }
+  if(!info){
+    URL.revokeObjectURL(url); e.target.value = ""; $('#rPrev').innerHTML = "";
+    toast("Bu video açılamadı. MP4 (H.264) biçiminde deneyin"); return;
+  }
+  if(E.url) URL.revokeObjectURL(E.url);
+  Object.assign(E, { file:f, url, poster:info.poster, meta:info });
+  $('#rPrev').innerHTML = `<video class="vprev" src="${url}" muted playsinline loop autoplay></video>
+    <p class="vmeta">${info.dur ? Math.round(info.dur)+" sn · " : ""}${mb(f.size)}${info.dur > 60 ? " · uzun videolar daha geç açılır" : ""}</p>`;
+});
+
+function startVitrin(){
+  let pruned = false;
+  onSnapshot(VIT_DOC, s=>{
+    if(!s.exists()) return;
+    VIT = normVit(s.data()); vitCache();
+    route({keep:true});
+    if(TAB==='vitrin' && panelIdle()) drawPanel();
+    if(!pruned){ pruned = true; setTimeout(pruneCache, 4000); }
+  }, err=>{ LAST_ERR = ((err && err.code) || "bilinmeyen") + " · vitrin · " + new Date().toLocaleTimeString("tr-TR"); });
+  /* Giriş/çıkışta kapı notu (yalnızca yöneticiye) güncellensin */
+  onAuthStateChanged(auth, u=>{
+    if(!u) dropReelEdit();
+    if(DATA && !hashId()) route({keep:true});
+  });
+}
+
+/* ---------------------- Başlat ---------------------- */
+/* İlk okuma tamamlanmadan yazma yapılmaz; yoksa Firestore'daki menü
+   çevrimdışı yedekle ezilebilir. */
+let SNAP_OK = false, snapSeen;
+const firstSnap = new Promise(r => { snapSeen = r; });
+setTimeout(()=>snapSeen(), 8000);   /* bağlantı yoksa panel kilitlenmesin */
+
+onAuthStateChanged(auth, async u=>{
+  ADMIN_ON = !!u; EDIT = null; CEDIT = null; BIZ_HUB_DRAFT = undefined;
+  if(panel.classList.contains('open')) drawPanel();
+  if(!u) return;
+  await firstSnap;
+  /* Firestore'da menü hiç yoksa ilk girişte ekrandaki içerik oraya yazılır */
+  if(SNAP_OK && !DOC_EXISTS) await saveData("Menü Firestore'a yüklendi");
+  if(panel.classList.contains('open')) drawPanel();
+});
+
+(async function init(){
+  DATA = withImgs(cacheRead() || DEFAULTS);   /* ilk kare: çevrimdışı yedek ya da varsayılan */
+  route();
+  startVitrin();
+
+  /* OPTİMİZASYON: menü dinleyicisi artık tüm görsellerin inmesini beklemiyor.
+     Önceden ürün adları/fiyatları, bütün fotoğraflar inene kadar (yavaş
+     bağlantıda saniyelerce) gelmiyordu; ilk kez açan müşteri o sürede
+     varsayılan menüyü görüyordu. Şimdi metin hemen gelir, görseller
+     indikçe aynı sayfaya yerleşir. */
+  loadAll(IMG_COL).then(m => { IMGS = { ...m, ...IMGS }; imagesArrived(); });
+  loadAll(COVER_COL).then(m => { COVERS = { ...m, ...COVERS }; imagesArrived(); });
+
+  onSnapshot(MENU_DOC, snap=>{
+    SNAP_OK = true; DOC_EXISTS = snap.exists(); snapSeen();
+    if(!DOC_EXISTS) return;
+    const d = snap.data();
+    if(!d || !Array.isArray(d.categories)) return;
+    DATA = withImgs({ business: d.business || clone(DEFAULTS.business), categories: d.categories });
+    cacheWrite(DATA);
+    route({keep:true});
+    if(panelIdle()) drawPanel();
+  }, err=>{ snapSeen(); toast("Menü yüklenemedi, kayıtlı sürüm gösteriliyor"); });
+})();
+
+/* Görseller geldikçe sayfaya yerleşir (kaydırma yeri korunur) */
+function imagesArrived(){
+  DATA = withImgs(DATA);
+  route({keep:true});
+  if(panelIdle()) drawPanel();
+}
+/* Panel açık, düzenleme yok ve kullanıcı bir alana yazmıyorsa yeniden çizilebilir */
+function panelIdle(){
+  const a = document.activeElement;
+  const typing = a && panel.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
+  return panel.classList.contains('open') && ADMIN_ON && !EDIT && !CEDIT && !REDIT && !VBUSY && !typing;
+}
+</script>
+</body>
+</html>
